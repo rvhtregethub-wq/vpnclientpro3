@@ -1,3 +1,4 @@
+
 name: Build VPN Client Pro 3
 
 on:
@@ -25,11 +26,21 @@ jobs:
         with:
           gradle-version: 8.9
 
+      - name: Find Android Project
+        run: |
+          ANDROID_DIR="$(find . -maxdepth 1 -type d -name 'android-client*' | head -n 1)"
+          test -n "$ANDROID_DIR"
+          echo "ANDROID_DIR=$ANDROID_DIR" >> $GITHUB_ENV
+
       - name: Build APK
-        run: cd android-client && gradle assembleDebug
-        
+        run: |
+          cd "$ANDROID_DIR"
+          gradle assembleDebug
+          mkdir -p "$GITHUB_WORKSPACE/apk-output"
+          cp app/build/outputs/apk/debug/*.apk "$GITHUB_WORKSPACE/apk-output/"
+
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: VPN-Client-Pro-3-APK
-          path: android-client/app/build/outputs/apk/debug/*.apk
+          path: apk-output/*.apk
