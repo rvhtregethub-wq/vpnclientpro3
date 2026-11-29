@@ -1,35 +1,35 @@
+package com.vpnclientpro3
 
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+import android.app.Activity
+import android.net.VpnService
+import android.os.Bundle
+import android.widget.Button
+import android.widget.LinearLayout
+import android.widget.TextView
 
-    <uses-permission android:name="android.permission.INTERNET" />
+class MainActivity : Activity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
 
-    <application
-        android:theme="@android:style/Theme.Material.Light.NoActionBar"
-        android:label="VPN Client Pro 3"
-        android:allowBackup="false">
+        val layout = LinearLayout(this)
+        layout.orientation = LinearLayout.VERTICAL
+        layout.setPadding(32, 64, 32, 32)
 
-        <activity
-            android:name=".MainActivity"
-            android:exported="true">
+        layout.addView(TextView(this).apply {
+            text = "VPN Client Pro 3"
+            textSize = 26f
+        })
 
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
+        layout.addView(Button(this).apply {
+            text = "درخواست مجوز VPN"
+            setOnClickListener {
+                val intent = VpnService.prepare(this@MainActivity)
+                if (intent != null) {
+                    startActivityForResult(intent, 1001)
+                }
+            }
+        })
 
-        </activity>
-
-        <service
-            android:name=".Pro3VpnService"
-            android:permission="android.permission.BIND_VPN_SERVICE"
-            android:exported="false">
-
-            <intent-filter>
-                <action android:name="android.net.VpnService" />
-            </intent-filter>
-
-        </service>
-
-    </application>
-
-</manifest>
+        setContentView(layout)
+    }
+}
