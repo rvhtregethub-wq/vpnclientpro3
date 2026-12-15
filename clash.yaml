@@ -1,0 +1,13 @@
+port: 7890
+socks-port: 7891
+allow-lan: true
+mode: rule
+log-level: info
+proxies: []
+proxy-groups:
+- name: VPNCLIENTPRO3
+  type: select
+  proxies:
+  - DIRECT
+rules:
+- MATCH,VPNCLIENTPRO3
