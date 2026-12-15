@@ -1874,17 +1874,18 @@ proxies:
     public-key: thpva6AKawoGN-yTuPIf4X2coLyJgUFNEc68wVPhCE0
     short-id: d5f229ca5b84385c
   client-fingerprint: firefox
-- name: VPNCLIENTPRO3 14 01
+- name: '@vless 🇳🇱 1 01'
   type: vless
-  server: 45.87.249.18
-  port: 777
-  uuid: 2c07c01b-3178-415e-9022-cfa8aa0dcf89
-  network: grpc
+  server: 144.31.172.201
+  port: 11443
+  uuid: 9de132c7-895f-49c2-b983-baea0624e53d
+  network: tcp
   tls: true
-  servername: it.nvidia.com
+  servername: 144.31.172.201
+  flow: xtls-rprx-vision
   reality-opts:
-    public-key: GrgSiZnnGV-xomFjLlgio4dgi830LZHXSZFNEQJzjSk
-    short-id: 532656f84f1f90ff
+    public-key: 945vNebBQgPKkgABK0nHHRh35q3gVrmaUbShAVBRSWg
+    short-id: 21bb339df984afbd
   client-fingerprint: firefox
 - name: VPNCLIENTPRO3 | 🇷🇺 31 01
   type: vless
@@ -3871,7 +3872,7 @@ proxy-groups:
   - VPNCLIENTPRO3 | 🇷🇺 30 01
   - VPNCLIENTPRO3 | 🇭🇰 07 01
   - VPNCLIENTPRO3 13 01
-  - VPNCLIENTPRO3 14 01
+  - '@vless 🇳🇱 1 01'
   - VPNCLIENTPRO3 | 🇷🇺 31 01
   - VPNCLIENTPRO3 | 🇷🇺 32 01
   - VPNCLIENTPRO3 | 🇸🇬 02 01
@@ -4194,7 +4195,7 @@ proxy-groups:
   - VPNCLIENTPRO3 | 🇷🇺 30 01
   - VPNCLIENTPRO3 | 🇭🇰 07 01
   - VPNCLIENTPRO3 13 01
-  - VPNCLIENTPRO3 14 01
+  - '@vless 🇳🇱 1 01'
   - VPNCLIENTPRO3 | 🇷🇺 31 01
   - VPNCLIENTPRO3 | 🇷🇺 32 01
   - VPNCLIENTPRO3 | 🇸🇬 02 01
