@@ -3,11 +3,778 @@ socks-port: 7891
 allow-lan: true
 mode: rule
 log-level: info
-proxies: []
+proxies:
+- name: '@VPNCLIENTPRO3 | 🇩🇪'
+  type: vless
+  server: 31.77.10.49
+  port: 443
+  uuid: ec602fad-a5af-4b6f-91d0-977bf97b1d2f
+  network: tcp
+  servername: www.nvidia.com
+  flow: xtls-rprx-vision
+- name: '@VPNCLIENTPRO3 | 🇳🇱'
+  type: vless
+  server: 144.31.172.202
+  port: 11443
+  uuid: f516d4b4-b64d-4ca0-97f7-013f97dc20ca
+  network: tcp
+  servername: 144.31.172.202
+  flow: xtls-rprx-vision
+- name: '@VPNCLIENTPRO3 | 🇳🇱'
+  type: vless
+  server: 144.31.172.201
+  port: 11443
+  uuid: f516d4b4-b64d-4ca0-97f7-013f97dc20ca
+  network: tcp
+  servername: 144.31.172.201
+  flow: xtls-rprx-vision
+- name: '@VPNCLIENTPRO3 | 🇷🇺'
+  type: vless
+  server: 168.113.141.114
+  port: 443
+  uuid: c42a21b6-15d1-4236-ad5e-1f9bb43cdfd4
+  network: tcp
+  servername: ru3.greenzone12.com
+  flow: xtls-rprx-vision
+- name: '@VPNCLIENTPRO3 | 🇫🇮'
+  type: vless
+  server: 177.202.75.139
+  port: 443
+  uuid: 33d4e417-4135-42e6-a868-9eb542e6fa42
+  network: tcp
+  servername: mystery.mult-fandom.ru
+  flow: xtls-rprx-vision
+- name: '@VPNCLIENTPRO3 | 🇩🇪'
+  type: vless
+  server: 91.98.98.152
+  port: 443
+  uuid: e3861ee2-1512-496c-bd5f-c49ca2608776
+  network: tcp
+  servername: www.asus.com
+  flow: xtls-rprx-vision
+- name: '@VPNCLIENTPRO3 | 🇷🇺'
+  type: vless
+  server: 196.240.4.31
+  port: 443
+  uuid: 2b8a3458-bd73-4a36-aa44-8a3bc6baa13b
+  network: xhttp
+  tls: true
+  servername: 2b8a3458.ferrin.uk
+- name: '@VPNCLIENTPRO3 | 🇳🇱'
+  type: vless
+  server: 195.206.235.113
+  port: 3443
+  uuid: 7b05bacd-869a-4570-bd98-adc845f97ee9
+  network: tcp
+  servername: vpn.195.206.235.113.sslip.io
+  flow: xtls-rprx-vision
+- name: '@VPNCLIENTPRO3 | 🇺🇦'
+  type: vless
+  server: 169.40.136.173
+  port: 8890
+  uuid: ddf1acde-0830-4332-bfd5-4f22d96243ed
+  network: grpc
+  tls: true
+  servername: djcqegtxe3.rpc.111500.xyz
+- name: '@VPNCLIENTPRO3 | 🇳🇱'
+  type: vless
+  server: 48.102.246.85
+  port: 443
+  uuid: 5ea929c2-7fd3-4cfd-ac72-ba42a2d44ed7
+  network: tcp
+  servername: watch.step2freedom.com
+  flow: xtls-rprx-vision
+- name: '@VPNCLIENTPRO3 | 🇫🇮'
+  type: vless
+  server: 178.17.53.63
+  port: 443
+  uuid: a5da7ea2-d145-4b69-a377-406565828f18
+  network: tcp
+  servername: fl01.oasisv.su
+  flow: xtls-rprx-vision
+- name: '@VPNCLIENTPRO3 | 🇷🇺'
+  type: vless
+  server: 85.235.205.60
+  port: 443
+  uuid: 3eb28e94-7137-4597-9cc1-e54481ca1f52
+  network: tcp
+  servername: nexz747.richhoodfoc.com
+  flow: xtls-rprx-vision
+- name: '@VPNCLIENTPRO3 | 🇳🇱'
+  type: vless
+  server: 48.102.167.68
+  port: 443
+  uuid: 9f6cb107-93db-4b1a-baf8-8b557d9f0921
+  network: tcp
+  servername: www.asus.com
+  flow: xtls-rprx-vision
+- name: '@VPNCLIENTPRO3 | 🇩🇪'
+  type: vless
+  server: 78.47.57.251
+  port: 443
+  uuid: df51af29-7422-4aa7-84ce-6b3a02f06572
+  network: tcp
+  servername: www.asus.com
+  flow: xtls-rprx-vision
+- name: '@VPNCLIENTPRO3 | 🇷🇺'
+  type: vless
+  server: 176.108.245.71
+  port: 443
+  uuid: 3eb28e94-7137-4597-9cc1-e54481ca1f52
+  network: tcp
+  servername: sbmicro731.alexdjane.am
+  flow: xtls-rprx-vision
+- name: '@VPNCLIENTPRO3 | 🇷🇺'
+  type: vless
+  server: 188.72.112.1
+  port: 443
+  uuid: f128943c-7f1f-464e-9e42-94c88ccbb8f7
+  network: xhttp
+  tls: true
+  servername: shop02.conversiyalive.org
+- name: 'Channel id: @ShadowProxy66 🇺🇸'
+  type: vmess
+  server: 192.204.51.69
+  port: 55719
+  uuid: 3fc9022e-5340-4620-ce31-ac4341dfea50
+  alterId: 0
+  cipher: auto
+  tls: false
+  network: ws
+- name: '@VPNCLIENTPRO3'
+  type: vless
+  server: 45.8.147.155
+  port: 443
+  uuid: ea773469-7fe9-42fb-9373-a4587bcd29ed
+  network: tcp
+  servername: www.asus.com
+  flow: xtls-rprx-vision
+- name: '@VPNCLIENTPRO3 | 🇺🇸'
+  type: vless
+  server: 5.161.29.23
+  port: 443
+  uuid: cdb5ab76-8610-45d9-b22d-dbb351e2b135
+  network: tcp
+  servername: www.python.org
+  flow: xtls-rprx-vision
+- name: '@VPNCLIENTPRO3 | 🇩🇪'
+  type: vless
+  server: 194.113.35.241
+  port: 8443
+  uuid: d10a8884-45cf-006e-9673-60a2f293ca0a
+  network: tcp
+  servername: x5club.ru
+- name: '@VPNCLIENTPRO3 | 🇺🇸'
+  type: trojan
+  server: 90.98.22.173
+  port: 443
+  password: PZ21Lf0lOv43ISp3wWtpOg
+  sni: office.net
+  udp: true
+- name: '@VPNCLIENTPRO3 | 🇺🇸'
+  type: vless
+  server: 5.161.16.83
+  port: 443
+  uuid: d2147855-9cea-445e-9e04-16e29f5cdbdb
+  network: tcp
+  servername: www.oracle.com
+- name: '@VPNCLIENTPRO3 | 🇫🇮'
+  type: vless
+  server: 196.196.204.171
+  port: 443
+  uuid: 804a5943-d73a-4961-aebc-aa73c8d6515c
+  network: tcp
+  servername: f0d6a8t.fi11.hopnode.icu
+  flow: xtls-rprx-vision
+- name: '@VPNCLIENTPRO3 | 🇷🇺'
+  type: vless
+  server: 196.240.5.33
+  port: 443
+  uuid: 24fe7982-626f-4442-9411-733991d94d15
+  network: xhttp
+  tls: true
+  servername: 24fe7982.ferrin.uk
+- name: '@VPNCLIENTPRO3 | 🇩🇪'
+  type: vless
+  server: 91.107.174.43
+  port: 443
+  uuid: 10b7b103-bb2f-47ce-a7f4-665172253743
+  network: tcp
+  servername: tgju.org
+  flow: xtls-rprx-vision
+- name: '@VPNCLIENTPRO3 | 🇳🇱'
+  type: vless
+  server: nl03.oasisv.su
+  port: 8445
+  uuid: b20ddec0-8de1-4cb5-bad3-dc923a7ec6eb
+  network: tcp
+  servername: nl03.oasisv.su
+  flow: xtls-rprx-vision
+- name: '@VPNCLIENTPRO3 | 🇳🇱'
+  type: vless
+  server: 81.90.29.121
+  port: 8445
+  uuid: a5da7ea2-d145-4b69-a377-406565828f18
+  network: tcp
+  servername: nl03.oasisv.su
+  flow: xtls-rprx-vision
+- name: '@VPNCLIENTPRO3 | 🇷🇺'
+  type: vless
+  server: cdn63.whitenw.net
+  port: 444
+  uuid: c09ebee3-9f9d-4262-bb7b-81a1c9d508d9
+  network: grpc
+  tls: true
+  servername: brightdesk.videoclothing.xyz
+- name: '@VPNCLIENTPRO3 | 🇺🇸'
+  type: trojan
+  server: 90.98.22.223
+  port: 443
+  password: PZ21Lf0lOv43ISp3wWtpOg
+  sni: office.net
+  udp: true
+- name: '@VPNCLIENTPRO3 | 🇷🇺'
+  type: vless
+  server: 87.242.94.133
+  port: 444
+  uuid: c09ebee3-9f9d-4262-bb7b-81a1c9d508d9
+  network: grpc
+  tls: true
+  servername: brightdesk.videoclothing.xyz
+- name: '@VPNCLIENTPRO3 | 🇳🇱'
+  type: vless
+  server: 45.87.249.18
+  port: 777
+  uuid: 2c07c01b-3178-415e-9022-cfa8aa0dcf89
+  network: grpc
+  servername: it.nvidia.com
+- name: '@VPNCLIENTPRO3 | 🇷🇺'
+  type: vless
+  server: grob.snowdnvpno4.com
+  port: 443
+  uuid: bd5b9bb5-1665-43bd-84af-7a83bf8652f6
+  network: xhttp
+  tls: true
+  servername: grob.snowdnvpno4.com
+- name: '@VPNCLIENTPRO3 | 🇭🇰'
+  type: vless
+  server: 159.138.129.147
+  port: 443
+  uuid: 1235431b-b6b8-4add-bff4-a6d71bcc4d71
+  network: tcp
+  servername: dl.google.com
+  flow: xtls-rprx-vision
+- name: '@VPNCLIENTPRO3 | 🇫🇮'
+  type: vless
+  server: gmb.khinikadze.com
+  port: 443
+  uuid: 3a308c69-233d-4f01-95cb-e9a3e394ee5f
+  network: tcp
+  servername: gmb.khinikadze.com
+  flow: xtls-rprx-vision
+- name: '@VPNCLIENTPRO3 | 🇫🇷'
+  type: vless
+  server: se.shahankhan.ir
+  port: 443
+  uuid: 3a01987c-3c82-410f-aee8-73a839456dfe
+  network: tcp
+  servername: www.cloudflare.com
+  flow: xtls-rprx-vision
+- name: '@VPNCLIENTPRO3 | 🇷🇺'
+  type: vless
+  server: 188.130.231.154
+  port: 443
+  uuid: 7e52bf66-c09a-2139-9b8c-8fe7541ff2dc
+  network: tcp
+  tls: true
+  servername: entry12.hagrid-connected.com
+  flow: xtls-rprx-vision
+- name: '@VPNCLIENTPRO3 | 🇷🇺'
+  type: vless
+  server: 188.130.231.154
+  port: 443
+  uuid: 552c7a2c-1da3-2139-bf81-dc6f17ff7963
+  network: tcp
+  tls: true
+  servername: entry12.hagrid-connected.com
+  flow: xtls-rprx-vision
+- name: '@VPNCLIENTPRO3 | 🇵🇱'
+  type: vless
+  server: 31.77.75.78
+  port: 49184
+  uuid: 55eb34d8-5d1a-4417-9ef8-93d7afdbf721
+  network: tcp
+  servername: 31.77.75.78.sslip.io
+  flow: xtls-rprx-vision
+- name: '@VPNCLIENTPRO3 | 🇵🇱'
+  type: vless
+  server: 179.253.95.81
+  port: 8443
+  uuid: 02c43219-8a84-40d1-af29-2fb3264e30a5
+  network: tcp
+  servername: 179-253-95-81.nip.io
+  flow: xtls-rprx-vision
+- name: '@VPNCLIENTPRO3 | 🇷🇺'
+  type: vless
+  server: de-128-lte.snowdnvpno4.com
+  port: 443
+  uuid: f92cd383-2966-477c-884e-00337d89be7a
+  network: xhttp
+  tls: true
+  servername: de-128-lte.snowdnvpno4.com
+- name: '@VPNCLIENTPRO3 | 🇵🇱'
+  type: vless
+  server: 179-253-95-78.nip.io
+  port: 8443
+  uuid: b68e2564-5fbc-46cb-92eb-0f2712d59c74
+  network: tcp
+  servername: 179-253-95-78.nip.io
+  flow: xtls-rprx-vision
+- name: '@VPNCLIENTPRO3 | 🇩🇪'
+  type: vless
+  server: 88.216.70.70
+  port: 443
+  uuid: 3818cbdf-ac76-49fb-a727-209489c233da
+  network: tcp
+  tls: true
+  servername: app.streamru14.net
+  flow: xtls-rprx-vision
+- name: '@VPNCLIENTPRO3 | 🇷🇺'
+  type: vless
+  server: 196.240.5.32
+  port: 443
+  uuid: 86fb400b-6db4-4afc-966b-74743356ec60
+  network: xhttp
+  tls: true
+  servername: 86fb400b.ferrin.uk
+- name: '@VPNCLIENTPRO3 | 🇷🇺'
+  type: vless
+  server: 196.240.4.31
+  port: 443
+  uuid: 08a64dd6-44ed-4b95-ab1f-bce3618b7730
+  network: xhttp
+  tls: true
+  servername: 08a64dd6.ferrin.uk
+- name: '@VPNCLIENTPRO3 | 🇳🇱'
+  type: vless
+  server: 45.139.51.201
+  port: 3224
+  uuid: 6227edb8-067c-4f46-a517-3efbf5feb6ae
+  network: tcp
+  servername: pl1-gkvut.vpvr4ib84nuv6hdkt.ru
+  flow: xtls-rprx-vision
+- name: '@VPNCLIENTPRO3 | 🇺🇸'
+  type: trojan
+  server: 90.98.22.143
+  port: 443
+  password: PZ21Lf0lOv43ISp3wWtpOg
+  sni: office.net
+  udp: true
+- name: '@VPNCLIENTPRO3 | 🇺🇸'
+  type: vless
+  server: 23.238.110.6
+  port: 443
+  uuid: 052ff513-0ecd-42cd-b724-190fb42c67b4
+  network: tcp
+  servername: apple.com
+  flow: xtls-rprx-vision
+- name: 'Channel id: @ShadowProxy66 🇨🇳'
+  type: vmess
+  server: guangzhou.ednovas.life
+  port: 22222
+  uuid: eaaef743-5189-4ccb-bbe4-912a35cc5669
+  alterId: 0
+  cipher: auto
+  tls: false
+  network: tcp
+- name: '@VPNCLIENTPRO3 | 🇷🇺'
+  type: vless
+  server: 136.234.44.21
+  port: 443
+  uuid: 3eb28e94-7137-4597-9cc1-e54481ca1f52
+  network: tcp
+  servername: nevelo737.lkfnvflknsdn.com
+  flow: xtls-rprx-vision
+- name: '@VPNCLIENTPRO3 | 🇷🇺'
+  type: vless
+  server: 188.72.112.1
+  port: 443
+  uuid: 00f0fcce-1dce-4f64-a524-ede98bcc6765
+  network: xhttp
+  tls: true
+  servername: cdn-assets-v2.keno.su
+- name: '@VPNCLIENTPRO3 | 🇷🇺'
+  type: vless
+  server: 45.15.179.54
+  port: 443
+  uuid: 891f0db1-7a8c-40b5-9c47-39f540e12c64
+  network: tcp
+  servername: bdc5a0t.lt4.h1clayd.click
+- name: '@VPNCLIENTPRO3 | 🇵🇱'
+  type: vless
+  server: 179.253.95.78
+  port: 8443
+  uuid: b68e2564-5fbc-46cb-92eb-0f2712d59c74
+  network: tcp
+  servername: 179-253-95-78.nip.io
+  flow: xtls-rprx-vision
+- name: '@VPNCLIENTPRO3 | 🇳🇱'
+  type: vless
+  server: 45.87.249.18
+  port: 777
+  uuid: 2c07c01b-3178-415e-9022-cfa8aa0dcf89
+  network: grpc
+  servername: it.nvidia.com
+- name: '@VPNCLIENTPRO3 | 🇷🇺'
+  type: vless
+  server: 188.225.27.89
+  port: 443
+  uuid: f13e6c02-b466-4ff5-a374-b10fd906236d
+  network: tcp
+  servername: spot.dataconflux.org
+  flow: xtls-rprx-vision
+- name: '@VPNCLIENTPRO3'
+  type: trojan
+  server: 122.9.212.100
+  port: 3110
+  password: 15d2732f-8431-5ecb-a461-948f75a6b041
+  sni: bua01.bbprovm.com
+  udp: true
+- name: '@VPNCLIENTPRO3 | 🇷🇺'
+  type: vless
+  server: 178.250.242.159
+  port: 443
+  uuid: f128943c-7f1f-464e-9e42-94c88ccbb8f7
+  network: ws
+  tls: true
+  servername: play.bot-incy.com
+- name: '@VPNCLIENTPRO3 | 🇷🇺'
+  type: vless
+  server: 87.242.127.51
+  port: 12496
+  uuid: a59b0fe9-0a8f-4582-89a1-acf4a5044dd7
+  network: tcp
+  servername: pl29.static-s3.org
+  flow: xtls-rprx-vision
+- name: '@VPNCLIENTPRO3 | 🇫🇮'
+  type: vless
+  server: 196.196.204.171
+  port: 443
+  uuid: e21179eb-07f0-4ca9-85ad-85abb02f5275
+  network: tcp
+  servername: f0d6a8t.fi11.hopnode.icu
+  flow: xtls-rprx-vision
+- name: '@VPNCLIENTPRO3 | 🇺🇸'
+  type: vless
+  server: 5.161.18.186
+  port: 443
+  uuid: 3c86ce8d-764e-4268-8271-2b6315919a4c
+  network: tcp
+  servername: www.ya.ru
+  flow: xtls-rprx-vision
+- name: '@VPNCLIENTPRO3 | 🇳🇱'
+  type: vless
+  server: 45.139.51.201
+  port: 3224
+  uuid: 737c406f-15f4-452d-9929-76aabe2ff69c
+  network: tcp
+  servername: pl1-gkvut.vpvr4ib84nuv6hdkt.ru
+  flow: xtls-rprx-vision
+- name: '@VPNCLIENTPRO3 | 🇷🇺'
+  type: vless
+  server: ru-nltw1.wemakecode.ru
+  port: 443
+  uuid: 8b068a65-22c3-47bc-9adf-177cb7b96b8d
+  network: xhttp
+  tls: true
+  servername: ru-nltw1.wemakecode.ru
+- name: '@VPNCLIENTPRO3 | 🇨🇭'
+  type: vless
+  server: 132.243.162.162
+  port: 443
+  uuid: b6bb120a-b681-43a4-a454-f9e2dcb435e2
+  network: tcp
+  servername: torr-01.file-rkat.online
+  flow: xtls-rprx-vision
+- name: '@VPNCLIENTPRO3 | 🇷🇺'
+  type: vless
+  server: 136.234.44.19
+  port: 443
+  uuid: 3eb28e94-7137-4597-9cc1-e54481ca1f52
+  network: tcp
+  servername: natakeh743.lkfnvflknsdn.com
+  flow: xtls-rprx-vision
+- name: '@VPNCLIENTPRO3 | 🇷🇺'
+  type: vless
+  server: 45.9.24.170
+  port: 443
+  uuid: ecf8ecaa-2a11-43ac-93fb-8b02a11f4668
+  network: ws
+  tls: true
+  servername: 45.9.24.170
+- name: '@VPNCLIENTPRO3 | 🇫🇮'
+  type: vless
+  server: 64.188.76.207
+  port: 443
+  uuid: 6647c8b8-653f-4533-a6fa-7df5079fb173
+  network: tcp
+  servername: fi.ultraproxy.shop
+  flow: xtls-rprx-vision
+- name: '@VPNCLIENTPRO3 | 🇷🇺'
+  type: vless
+  server: 185.151.242.97
+  port: 443
+  uuid: 3eb28e94-7137-4597-9cc1-e54481ca1f52
+  network: tcp
+  servername: netakeh583.lkfnvflknsdn.com
+  flow: xtls-rprx-vision
+- name: '@VPNCLIENTPRO3 | 🇪🇪'
+  type: vless
+  server: 212.87.190.2
+  port: 443
+  uuid: b685d3b7-0179-4302-b811-a1a847c5a15b
+  network: tcp
+  servername: s6xnqbaju7.mail.ru
+  flow: xtls-rprx-vision
+- name: '@VPNCLIENTPRO3 | 🇳🇱'
+  type: vless
+  server: 165.231.104.220
+  port: 8443
+  uuid: ec4d4019-f8a4-4507-9f23-7abbdacfde6d
+  network: tcp
+  tls: true
+  servername: admin.adhara.gripe
+  flow: xtls-rprx-vision
+- name: '@VPNCLIENTPRO3 | 🇺🇸'
+  type: vless
+  server: 84.75.64.99
+  port: 443
+  uuid: 004c6132-9af7-550a-aa73-ce5f8986dbcf
+  network: xhttp
+  servername: 6891e2x.de26.hopnode.icu
+- name: '@VPNCLIENTPRO3'
+  type: vless
+  server: 109.66.98.59
+  port: 443
+  uuid: 38fb8354-b664-4c72-b33b-38ff00021b6c
+  network: tcp
+  servername: e9cc2et.se-p1.hopnode.icu
+  flow: xtls-rprx-vision
+- name: '@VPNCLIENTPRO3 | 🇳🇱'
+  type: vless
+  server: 78.232.128.63
+  port: 443
+  uuid: 1344c9eb-e1ca-460c-904e-1c83c3f9b97d
+  network: tcp
+  servername: www.microsoft.com
+  flow: xtls-rprx-vision
+- name: '@VPNCLIENTPRO3 | 🇪🇪'
+  type: vless
+  server: 79.182.72.182
+  port: 443
+  uuid: 004c6132-9af7-550a-aa73-ce5f8986dbcf
+  network: tcp
+  servername: 694331t.pl9.hopnode.icu
+- name: '@VPNCLIENTPRO3 | 🇭🇰'
+  type: vless
+  server: 2f32c9x.es17.hollins.pics
+  port: 443
+  uuid: 004c6132-9af7-550a-aa73-ce5f8986dbcf
+  network: tcp
+  servername: 2f32c9x.es17.hollins.pics
+- name: '@VPNCLIENTPRO3'
+  type: vless
+  server: 109.66.98.193
+  port: 443
+  uuid: cd600c44-1030-4a83-aab0-39ce3504c22d
+  network: tcp
+  servername: 794b2ft.us9.hopnode.icu
+- name: '@VPNCLIENTPRO3'
+  type: vless
+  server: usa-tcp.h1.vpnprime.ru
+  port: 443
+  uuid: cd600c44-1030-4a83-aab0-39ce3504c22d
+  network: tcp
+  servername: 794b2ft.us9.hopnode.icu
+- name: '@VPNCLIENTPRO3 | 🇭🇰'
+  type: vless
+  server: 82.24.145.212
+  port: 443
+  uuid: 004c6132-9af7-550a-aa73-ce5f8986dbcf
+  network: tcp
+  servername: 9c3ba1g.uk1.hopnode.icu
+- name: '@VPNCLIENTPRO3 | 🇭🇰'
+  type: vless
+  server: a5f590g.nl15.fenwould.pics
+  port: 443
+  uuid: 1921f41b-3860-4a73-93c1-2d89e7b44b0b
+  network: grpc
+  servername: a5f590g.nl15.fenwould.pics
+- name: '@VPNCLIENTPRO3 | 🇭🇰'
+  type: vless
+  server: 55661dt.nl15.fenwould.pics
+  port: 443
+  uuid: 1921f41b-3860-4a73-93c1-2d89e7b44b0b
+  network: tcp
+  servername: 55661dt.nl15.fenwould.pics
+- name: '@VPNCLIENTPRO3 | 🇭🇰'
+  type: vless
+  server: 82.24.145.162
+  port: 443
+  uuid: 737c406f-15f4-452d-9929-76aabe2ff69c
+  network: tcp
+  servername: 3f5607t.nl20.safetunn.shop
+  flow: xtls-rprx-vision
+- name: '@VPNCLIENTPRO3'
+  type: vless
+  server: 109.66.98.126
+  port: 443
+  uuid: 2572194e-39b2-4c45-a0a5-a29d3fb4c722
+  network: xhttp
+  servername: 7c0838t.de18.safetunn.shop
+- name: '@VPNCLIENTPRO3 | 🇭🇰'
+  type: vless
+  server: d0b571g.es17.hollins.pics
+  port: 443
+  uuid: 004c6132-9af7-550a-aa73-ce5f8986dbcf
+  network: xhttp
+  servername: d0b571g.es17.hollins.pics
+- name: '@VPNCLIENTPRO3 | 🇭🇰'
+  type: vless
+  server: ba59b8x.nl15.fenwould.pics
+  port: 443
+  uuid: 1921f41b-3860-4a73-93c1-2d89e7b44b0b
+  network: xhttp
+  servername: ba59b8x.nl15.fenwould.pics
+- name: '@VPNCLIENTPRO3'
+  type: vless
+  server: 109.66.98.115
+  port: 25336
+  uuid: eb49d7c0-b97f-470a-86eb-323587467980
+  network: grpc
+  servername: cdn-us.floweb.club
+- name: '@VPNCLIENTPRO3 | 🇷🇺'
+  type: vless
+  server: yacdn3.omgcloud.ru
+  port: 443
+  uuid: b58213a9-8137-4ed1-a901-a3d0de1f3fb8
+  network: xhttp
+  tls: true
+  servername: yacdn3.omgcloud.ru
+- name: '@VPNCLIENTPRO3 | 🇭🇰'
+  type: vless
+  server: 82.24.145.172
+  port: 443
+  uuid: e21179eb-07f0-4ca9-85ad-85abb02f5275
+  network: tcp
+  servername: f0d6a8t.fi11.hopnode.icu
+  flow: xtls-rprx-vision
+- name: '@VPNCLIENTPRO3 | 🇳🇱'
+  type: vless
+  server: 179.254.130.245
+  port: 2053
+  uuid: 6253f178-38bc-4fee-b90a-0a9363be4807
+  network: xhttp
+  tls: true
+  servername: 179.254.130.245
+- name: '@VPNCLIENTPRO3 | 🇭🇰'
+  type: vless
+  server: 82.24.145.46
+  port: 443
+  uuid: c9bd36f2-b3a8-4fc7-a3bd-6a4597d8eacd
+  network: tcp
+  servername: e842det.lv1.hopnode.icu
 proxy-groups:
 - name: VPNCLIENTPRO3
   type: select
   proxies:
   - DIRECT
+  - '@VPNCLIENTPRO3 | 🇩🇪'
+  - '@VPNCLIENTPRO3 | 🇳🇱'
+  - '@VPNCLIENTPRO3 | 🇳🇱'
+  - '@VPNCLIENTPRO3 | 🇷🇺'
+  - '@VPNCLIENTPRO3 | 🇫🇮'
+  - '@VPNCLIENTPRO3 | 🇩🇪'
+  - '@VPNCLIENTPRO3 | 🇷🇺'
+  - '@VPNCLIENTPRO3 | 🇳🇱'
+  - '@VPNCLIENTPRO3 | 🇺🇦'
+  - '@VPNCLIENTPRO3 | 🇳🇱'
+  - '@VPNCLIENTPRO3 | 🇫🇮'
+  - '@VPNCLIENTPRO3 | 🇷🇺'
+  - '@VPNCLIENTPRO3 | 🇳🇱'
+  - '@VPNCLIENTPRO3 | 🇩🇪'
+  - '@VPNCLIENTPRO3 | 🇷🇺'
+  - '@VPNCLIENTPRO3 | 🇷🇺'
+  - 'Channel id: @ShadowProxy66 🇺🇸'
+  - '@VPNCLIENTPRO3'
+  - '@VPNCLIENTPRO3 | 🇺🇸'
+  - '@VPNCLIENTPRO3 | 🇩🇪'
+  - '@VPNCLIENTPRO3 | 🇺🇸'
+  - '@VPNCLIENTPRO3 | 🇺🇸'
+  - '@VPNCLIENTPRO3 | 🇫🇮'
+  - '@VPNCLIENTPRO3 | 🇷🇺'
+  - '@VPNCLIENTPRO3 | 🇩🇪'
+  - '@VPNCLIENTPRO3 | 🇳🇱'
+  - '@VPNCLIENTPRO3 | 🇳🇱'
+  - '@VPNCLIENTPRO3 | 🇷🇺'
+  - '@VPNCLIENTPRO3 | 🇺🇸'
+  - '@VPNCLIENTPRO3 | 🇷🇺'
+  - '@VPNCLIENTPRO3 | 🇳🇱'
+  - '@VPNCLIENTPRO3 | 🇷🇺'
+  - '@VPNCLIENTPRO3 | 🇭🇰'
+  - '@VPNCLIENTPRO3 | 🇫🇮'
+  - '@VPNCLIENTPRO3 | 🇫🇷'
+  - '@VPNCLIENTPRO3 | 🇷🇺'
+  - '@VPNCLIENTPRO3 | 🇷🇺'
+  - '@VPNCLIENTPRO3 | 🇵🇱'
+  - '@VPNCLIENTPRO3 | 🇵🇱'
+  - '@VPNCLIENTPRO3 | 🇷🇺'
+  - '@VPNCLIENTPRO3 | 🇵🇱'
+  - '@VPNCLIENTPRO3 | 🇩🇪'
+  - '@VPNCLIENTPRO3 | 🇷🇺'
+  - '@VPNCLIENTPRO3 | 🇷🇺'
+  - '@VPNCLIENTPRO3 | 🇳🇱'
+  - '@VPNCLIENTPRO3 | 🇺🇸'
+  - '@VPNCLIENTPRO3 | 🇺🇸'
+  - 'Channel id: @ShadowProxy66 🇨🇳'
+  - '@VPNCLIENTPRO3 | 🇷🇺'
+  - '@VPNCLIENTPRO3 | 🇷🇺'
+  - '@VPNCLIENTPRO3 | 🇷🇺'
+  - '@VPNCLIENTPRO3 | 🇵🇱'
+  - '@VPNCLIENTPRO3 | 🇳🇱'
+  - '@VPNCLIENTPRO3 | 🇷🇺'
+  - '@VPNCLIENTPRO3'
+  - '@VPNCLIENTPRO3 | 🇷🇺'
+  - '@VPNCLIENTPRO3 | 🇷🇺'
+  - '@VPNCLIENTPRO3 | 🇫🇮'
+  - '@VPNCLIENTPRO3 | 🇺🇸'
+  - '@VPNCLIENTPRO3 | 🇳🇱'
+  - '@VPNCLIENTPRO3 | 🇷🇺'
+  - '@VPNCLIENTPRO3 | 🇨🇭'
+  - '@VPNCLIENTPRO3 | 🇷🇺'
+  - '@VPNCLIENTPRO3 | 🇷🇺'
+  - '@VPNCLIENTPRO3 | 🇫🇮'
+  - '@VPNCLIENTPRO3 | 🇷🇺'
+  - '@VPNCLIENTPRO3 | 🇪🇪'
+  - '@VPNCLIENTPRO3 | 🇳🇱'
+  - '@VPNCLIENTPRO3 | 🇺🇸'
+  - '@VPNCLIENTPRO3'
+  - '@VPNCLIENTPRO3 | 🇳🇱'
+  - '@VPNCLIENTPRO3 | 🇪🇪'
+  - '@VPNCLIENTPRO3 | 🇭🇰'
+  - '@VPNCLIENTPRO3'
+  - '@VPNCLIENTPRO3'
+  - '@VPNCLIENTPRO3 | 🇭🇰'
+  - '@VPNCLIENTPRO3 | 🇭🇰'
+  - '@VPNCLIENTPRO3 | 🇭🇰'
+  - '@VPNCLIENTPRO3 | 🇭🇰'
+  - '@VPNCLIENTPRO3'
+  - '@VPNCLIENTPRO3 | 🇭🇰'
+  - '@VPNCLIENTPRO3 | 🇭🇰'
+  - '@VPNCLIENTPRO3'
+  - '@VPNCLIENTPRO3 | 🇷🇺'
+  - '@VPNCLIENTPRO3 | 🇭🇰'
+  - '@VPNCLIENTPRO3 | 🇳🇱'
+  - '@VPNCLIENTPRO3 | 🇭🇰'
 rules:
 - MATCH,VPNCLIENTPRO3
