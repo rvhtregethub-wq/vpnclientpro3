@@ -1713,7 +1713,7 @@ proxies:
     public-key: RtoBkG8dr6pam2Z7bskxQxSlw17C1pDfzYeafDo2nG8
     short-id: d16188300cd57a53
   client-fingerprint: chrome
-- name: '@ShadowProxy66 🇺🇸 18 01 01'
+- name: '@ft4 🇺🇸 18 01 01'
   type: vmess
   server: 172.67.153.127
   port: 443
@@ -1874,18 +1874,17 @@ proxies:
     public-key: thpva6AKawoGN-yTuPIf4X2coLyJgUFNEc68wVPhCE0
     short-id: d5f229ca5b84385c
   client-fingerprint: firefox
-- name: '@vless 🇳🇱 1 01'
+- name: VPNCLIENTPRO3 14 01
   type: vless
-  server: 144.31.172.201
-  port: 11443
-  uuid: 9de132c7-895f-49c2-b983-baea0624e53d
-  network: tcp
+  server: 45.87.249.18
+  port: 777
+  uuid: 2c07c01b-3178-415e-9022-cfa8aa0dcf89
+  network: grpc
   tls: true
-  servername: 144.31.172.201
-  flow: xtls-rprx-vision
+  servername: it.nvidia.com
   reality-opts:
-    public-key: 945vNebBQgPKkgABK0nHHRh35q3gVrmaUbShAVBRSWg
-    short-id: 21bb339df984afbd
+    public-key: GrgSiZnnGV-xomFjLlgio4dgi830LZHXSZFNEQJzjSk
+    short-id: 532656f84f1f90ff
   client-fingerprint: firefox
 - name: VPNCLIENTPRO3 | 🇷🇺 31 01
   type: vless
@@ -1926,19 +1925,6 @@ proxies:
     public-key: PoU5h5MDdFiwPAjLSl0CkT4IKS_-UzfiAajXTerGv00
     short-id: 52cec7b7cc6880ad
   client-fingerprint: chrome
-- name: VPNCLIENTPRO3 | 🇸🇬 03 01
-  type: vless
-  server: 163.128.98.245
-  port: 443
-  uuid: 999ccd5a-7f5d-4cd2-8686-176bb0dc507b
-  network: tcp
-  tls: true
-  servername: www.apple.com
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: ttU-Vneu-8G5Msy0QXGSfzwRILjC-bdAKAzkqZQjZVM
-    short-id: f85930b7b7fd1b57
-  client-fingerprint: chrome
 - name: VPNCLIENTPRO3 | 🇳🇱 21 01
   type: vless
   server: 45.86.61.133
@@ -1952,7 +1938,7 @@ proxies:
     public-key: GwjzHvbNB5Wn6Jj7E3WSc5pc32bjeJCvv9yf0ibDnRs
     short-id: 15affa0af66dfc79
   client-fingerprint: qq
-- name: '@ShadowProxy66 🇹🇭 1 01 01'
+- name: '@ 🇹🇭 1 01 01'
   type: vmess
   server: 8.213.215.69
   port: 53612
@@ -2278,7 +2264,7 @@ proxies:
     path: /
     headers:
       Host: spsudu.pages.dev
-- name: '@ShadowProxy66 🇺🇸 24 01 01'
+- name: vpnclientpro3 🇺🇸 24 01 01
   type: vmess
   server: 188.114.96.2
   port: 443
@@ -3858,7 +3844,7 @@ proxy-groups:
   - VPNCLIENTPRO3 | 🇪🇪 13 01
   - VPNCLIENTPRO3 | 🇫🇷 02 01
   - VPNCLIENTPRO3 | 🇩🇪 24 01
-  - '@ShadowProxy66 🇺🇸 18 01 01'
+  - '@ft4 🇺🇸 18 01 01'
   - VPNCLIENTPRO3 | 🇺🇸 10 01
   - VPNCLIENTPRO3 | 🇪🇪 14 01
   - VPNCLIENTPRO3 | 🇩🇪 25 01
@@ -3872,13 +3858,12 @@ proxy-groups:
   - VPNCLIENTPRO3 | 🇷🇺 30 01
   - VPNCLIENTPRO3 | 🇭🇰 07 01
   - VPNCLIENTPRO3 13 01
-  - '@vless 🇳🇱 1 01'
+  - VPNCLIENTPRO3 14 01
   - VPNCLIENTPRO3 | 🇷🇺 31 01
   - VPNCLIENTPRO3 | 🇷🇺 32 01
   - VPNCLIENTPRO3 | 🇸🇬 02 01
-  - VPNCLIENTPRO3 | 🇸🇬 03 01
   - VPNCLIENTPRO3 | 🇳🇱 21 01
-  - '@ShadowProxy66 🇹🇭 1 01 01'
+  - '@ 🇹🇭 1 01 01'
   - VPNCLIENTPRO3 | 🇵🇱 10 01
   - VPNCLIENTPRO3 | 🇳🇱 22 01
   - VPNCLIENTPRO3 | 🇺🇸 11 01
@@ -3906,7 +3891,7 @@ proxy-groups:
   - VPNCLIENTPRO3 | 🇸🇪 03 01
   - VPNCLIENTPRO3 16 01
   - VPNCLIENTPRO3 | 🇯🇵 01 01
-  - '@ShadowProxy66 🇺🇸 24 01 01'
+  - vpnclientpro3 🇺🇸 24 01 01
   - VPNCLIENTPRO3 | 🇷🇺 37 01
   - VPNCLIENTPRO3 | 🇷🇺 38 01
   - VPNCLIENTPRO3 | 🇵🇱 12 01
@@ -4181,7 +4166,7 @@ proxy-groups:
   - VPNCLIENTPRO3 | 🇪🇪 13 01
   - VPNCLIENTPRO3 | 🇫🇷 02 01
   - VPNCLIENTPRO3 | 🇩🇪 24 01
-  - '@ShadowProxy66 🇺🇸 18 01 01'
+  - '@ft4 🇺🇸 18 01 01'
   - VPNCLIENTPRO3 | 🇺🇸 10 01
   - VPNCLIENTPRO3 | 🇪🇪 14 01
   - VPNCLIENTPRO3 | 🇩🇪 25 01
@@ -4195,13 +4180,12 @@ proxy-groups:
   - VPNCLIENTPRO3 | 🇷🇺 30 01
   - VPNCLIENTPRO3 | 🇭🇰 07 01
   - VPNCLIENTPRO3 13 01
-  - '@vless 🇳🇱 1 01'
+  - VPNCLIENTPRO3 14 01
   - VPNCLIENTPRO3 | 🇷🇺 31 01
   - VPNCLIENTPRO3 | 🇷🇺 32 01
   - VPNCLIENTPRO3 | 🇸🇬 02 01
-  - VPNCLIENTPRO3 | 🇸🇬 03 01
   - VPNCLIENTPRO3 | 🇳🇱 21 01
-  - '@ShadowProxy66 🇹🇭 1 01 01'
+  - '@ 🇹🇭 1 01 01'
   - VPNCLIENTPRO3 | 🇵🇱 10 01
   - VPNCLIENTPRO3 | 🇳🇱 22 01
   - VPNCLIENTPRO3 | 🇺🇸 11 01
@@ -4229,7 +4213,7 @@ proxy-groups:
   - VPNCLIENTPRO3 | 🇸🇪 03 01
   - VPNCLIENTPRO3 16 01
   - VPNCLIENTPRO3 | 🇯🇵 01 01
-  - '@ShadowProxy66 🇺🇸 24 01 01'
+  - vpnclientpro3 🇺🇸 24 01 01
   - VPNCLIENTPRO3 | 🇷🇺 37 01
   - VPNCLIENTPRO3 | 🇷🇺 38 01
   - VPNCLIENTPRO3 | 🇵🇱 12 01
