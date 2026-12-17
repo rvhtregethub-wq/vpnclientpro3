@@ -4,7 +4,7 @@ allow-lan: true
 mode: rule
 log-level: info
 proxies:
-- name: ID_ @vpnclientpro3 | 🇹🇷 01
+- name: lD_ vless_socks | 🇹🇷 01
   type: vless
   server: 168.222.66.16
   port: 52014
@@ -17,7 +17,7 @@ proxies:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: d4b7e8c1a9f2b3e5
   client-fingerprint: random
-- name: ID_ @vpnclientpro3 | 🇨🇭 01
+- name: lD_ vless_socks | 🇨🇭 01
   type: vless
   server: 91.92.155.128
   port: 443
@@ -30,7 +30,7 @@ proxies:
     public-key: yTEiEJGOb-Bq3rrT22utICzGBGM1DTe9uxjGqJYrAF8
     short-id: dbbdce4571ac9856
   client-fingerprint: ios
-- name: ID_ @vpnclientpro3 | 🇳🇱 01
+- name: lD_ vless_socks | 🇳🇱 01
   type: vless
   server: 54.192.137.208
   port: 443
@@ -43,7 +43,7 @@ proxies:
     path: /
     headers:
       Host: ''
-- name: ID_ @vpnclientpro3 | 🇹🇷 02
+- name: lD_ vless_socks | 🇹🇷 02
   type: vless
   server: 77.92.157.140
   port: 443
@@ -56,7 +56,7 @@ proxies:
     public-key: 0yW5mXPaqjGM3mB9MXvGiR-reByjKFFFzuDrr6zb4Ck
     short-id: 69b5e8164bb0a4
   client-fingerprint: chrome
-- name: ID_ @vpnclientpro3 | 🇫🇮 01
+- name: lD_ vless_socks | 🇫🇮 01
   type: vless
   server: 31.76.30.224
   port: 8010
@@ -65,7 +65,7 @@ proxies:
   tls: true
   servername: fi1.detectivegame.world
   client-fingerprint: firefox
-- name: ID_ @vpnclientpro3 | 🇫🇷 01
+- name: lD_ vless_socks | 🇫🇷 01
   type: vless
   server: 166.0.132.251
   port: 443
@@ -78,7 +78,7 @@ proxies:
     public-key: ukYEDFS-0UaevIhqxz3hySWbRi3_gecSwfXnUfb-FC0
     short-id: 4d5f27a11c2c1247
   client-fingerprint: ios
-- name: ID_ @vpnclientpro3 | 🇩🇪 01
+- name: lD_ vless_socks | 🇩🇪 01
   type: vless
   server: 217.216.246.7
   port: 52014
@@ -90,7 +90,7 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: d4b7e8c1a9f2b3e5
-- name: ID_ @vpnclientpro3 | 🇹🇷 03
+- name: lD_ vless_socks | 🇹🇷 03
   type: vless
   server: 143.246.136.121
   port: 2083
@@ -103,7 +103,7 @@ proxies:
     public-key: 5vA8j4TqM3oC_Y0ot3ZM5ZtvGAm2y6xWKtwgFi7fhXU
     short-id: 8f1672adae6b9a11
   client-fingerprint: chrome
-- name: ID_ @vpnclientpro3 | 🇩🇪 02
+- name: lD_ vless_socks | 🇩🇪 02
   type: vless
   server: 45.145.56.45
   port: 443
@@ -121,7 +121,7 @@ proxies:
   network: tcp
   tls: true
   servername: xmfhlpy.com
-- name: ID_ @vpnclientpro3 | 🇨🇿 01
+- name: lD_ vless_socks | 🇨🇿 01
   type: vless
   server: 91.146.124.16
   port: 52014
@@ -134,7 +134,7 @@ proxies:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: d4b7e8c1a9f2b3e5
   client-fingerprint: chrome
-- name: ID_ @vpnclientpro3 | 🇷🇺 01
+- name: lD_ vless_socks | 🇷🇺 01
   type: vless
   server: 5.188.72.85
   port: 443
@@ -147,7 +147,7 @@ proxies:
     public-key: WXenkbeMNSct3nVzdLhoKdwMy5mg2HoRKMyxEGO_V34
     short-id: 67375fb5fc0e8211
   client-fingerprint: qq
-- name: ID_ @vpnclientpro3 | 🇷🇺 02
+- name: lD_ vless_socks | 🇷🇺 02
   type: vless
   server: 188.72.112.1
   port: 443
@@ -156,7 +156,7 @@ proxies:
   tls: true
   servername: cdn22.sharfvpn.top
   client-fingerprint: qq
-- name: ID_ @vpnclientpro3 | 🇹🇷 04
+- name: lD_ vless_socks | 🇹🇷 04
   type: vless
   server: 188.132.174.143
   port: 443
@@ -168,7 +168,7 @@ proxies:
     public-key: TYZ5XAp6nBsEM8Y0T5uVU47LW3f-lV2X6SPAXDfqX2E
     short-id: 943707aa6d8f9300
   client-fingerprint: edge
-- name: ID_ @vpnclientpro3 | 🇩🇪 03
+- name: lD_ vless_socks | 🇩🇪 03
   type: vless
   server: 18.66.102.11
   port: 443
@@ -181,7 +181,7 @@ proxies:
     path: /
     headers:
       Host: d1qgbph83a8fw2.cloudfront.net
-- name: ID_ @vpnclientpro3 | 🇷🇺 03
+- name: lD_ vless_socks | 🇷🇺 03
   type: vless
   server: 95.213.253.184
   port: 443
@@ -194,7 +194,7 @@ proxies:
     public-key: 7ZpQCcm8sj-08J7d4kv_Cxcxwm6tTjs_-h_GugxT8Gc
     short-id: ''
   client-fingerprint: edge
-- name: ID_ @vpnclientpro3 | 🇷🇺 04
+- name: lD_ vless_socks | 🇷🇺 04
   type: vless
   server: 5.188.72.85
   port: 443
@@ -207,7 +207,7 @@ proxies:
     public-key: Yyii7Nm8YylYkUu4oVquoamx9fBOSdSW9c3h7uMyeHo
     short-id: 1adc6c35bbd8b3cb
   client-fingerprint: qq
-- name: ID_ @vpnclientpro3 | 🇹🇷 05
+- name: lD_ vless_socks | 🇹🇷 05
   type: vless
   server: 132.243.173.80
   port: 8008
@@ -216,7 +216,7 @@ proxies:
   tls: true
   servername: mama147.baklajann.ru
   client-fingerprint: chrome
-- name: ID_ @vpnclientpro3 01
+- name: lD_ vless_socks 01
   type: vless
   server: 87.229.35.7
   port: 52014
@@ -229,7 +229,7 @@ proxies:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: d4b7e8c1a9f2b3e5
   client-fingerprint: chrome
-- name: ID_ @vpnclientpro3 02
+- name: lD_ vless_socks 02
   type: vless
   server: 31.76.104.179
   port: 17443
@@ -251,7 +251,7 @@ proxies:
   network: tcp
   tls: true
   servername: xmfhlpy.com
-- name: ID_ @vpnclientpro3 | 🇳🇱 02
+- name: lD_ vless_socks | 🇳🇱 02
   type: vless
   server: 54.192.137.208
   port: 443
@@ -264,7 +264,7 @@ proxies:
     path: /
     headers:
       Host: ''
-- name: ID_ @vpnclientpro3 | 🇵🇱 01
+- name: lD_ vless_socks | 🇵🇱 01
   type: vless
   server: 179.253.95.81
   port: 8443
@@ -277,7 +277,7 @@ proxies:
     public-key: CaiFtjewWx5iv7SQiOx9bayaWuMDet4P2zsc6EecIhQ
     short-id: ecadb24f270b5e29
   client-fingerprint: firefox
-- name: ID_ @vpnclientpro3 | 🇷🇺 05
+- name: lD_ vless_socks | 🇷🇺 05
   type: vless
   server: 5.188.72.87
   port: 443
@@ -310,7 +310,7 @@ proxies:
   network: tcp
   tls: true
   servername: xmfhlpy.com
-- name: ID_ @vpnclientpro3 | 🇩🇪 04
+- name: lD_ vless_socks | 🇩🇪 04
   type: vless
   server: 144.31.63.56
   port: 8444
@@ -323,7 +323,7 @@ proxies:
     public-key: aV7fW5RmH-i6HzOiqnFlMwV_ZgfuutMpeWWfEaJBsTM
     short-id: 565fe1
   client-fingerprint: edge
-- name: ID_ @vpnclientpro3 | 🇷🇺 06
+- name: lD_ vless_socks | 🇷🇺 06
   type: vless
   server: orbitalmeshnet.top
   port: 443
@@ -336,7 +336,7 @@ proxies:
     public-key: r5WB5FnSCt4eeBC1FJMfkWHbzsMuabo0Rc6wuAhlZUs
     short-id: a8
   client-fingerprint: firefox
-- name: ID_ @vpnclientpro3 | 🇩🇪 05
+- name: lD_ vless_socks | 🇩🇪 05
   type: vless
   server: 179.254.166.7
   port: 443
@@ -345,7 +345,7 @@ proxies:
   tls: true
   servername: slotsecondary.cleanfoodshop.org
   client-fingerprint: chrome
-- name: ID_ @vpnclientpro3 03
+- name: lD_ vless_socks 03
   type: vless
   server: 31.76.104.171
   port: 17443
@@ -357,7 +357,7 @@ proxies:
     public-key: kDEc42JBZxig3BrLD3V1ofs3oJZk15-ANWN-rM0JW10
     short-id: f28145401b4f633a
   client-fingerprint: chrome
-- name: ID_ @vpnclientpro3 | 🇬🇧 01
+- name: lD_ vless_socks | 🇬🇧 01
   type: vless
   server: www.coursera.org
   port: 443
@@ -370,7 +370,7 @@ proxies:
     path: /
     headers:
       Host: du9k82saxcv88.cloudfront.net
-- name: ID_ @vpnclientpro3 | 🇵🇱 02
+- name: lD_ vless_socks | 🇵🇱 02
   type: vless
   server: cloudp.myderevna.site
   port: 443
@@ -383,7 +383,7 @@ proxies:
     public-key: 2MgInKO1Gt9GTr3iJBle_FlpBv2jrOFaeejPm34zlDI
     short-id: e22e
   client-fingerprint: firefox
-- name: ID_ @vpnclientpro3 | 🇫🇷 02
+- name: lD_ vless_socks | 🇫🇷 02
   type: vless
   server: 83.243.86.209
   port: 8443
@@ -395,7 +395,7 @@ proxies:
   reality-opts:
     public-key: fSVfR9NB-6J6smrZlavi0GWd8JfDh0aXuEkKbtuFzUI
     short-id: 3cbc3d737fb9c4af
-- name: ID_ @vpnclientpro3 | 🇫🇷 03
+- name: lD_ vless_socks | 🇫🇷 03
   type: vless
   server: 83.243.86.215
   port: 8443
@@ -408,7 +408,7 @@ proxies:
     public-key: fSVfR9NB-6J6smrZlavi0GWd8JfDh0aXuEkKbtuFzUI
     short-id: 3cbc3d737fb9c4af
   client-fingerprint: chrome
-- name: ID_ @vpnclientpro3 | 🇷🇺 07
+- name: lD_ vless_socks | 🇷🇺 07
   type: vless
   server: ru.nepulsed.org
   port: 14443
@@ -421,7 +421,7 @@ proxies:
     public-key: vihCsS0IvXMalJr3bUn2f85Y598_IVXfYSV7OFG6Pz0
     short-id: 2d68a3ea032368b8
   client-fingerprint: firefox
-- name: ID_ @vpnclientpro3 | 🇩🇪 06
+- name: lD_ vless_socks | 🇩🇪 06
   type: vless
   server: leviko-fr9556.shopingggg.ir
   port: 8443
@@ -434,7 +434,7 @@ proxies:
     public-key: fSVfR9NB-6J6smrZlavi0GWd8JfDh0aXuEkKbtuFzUI
     short-id: 3cbc3d737fb9c4af
   client-fingerprint: chrome
-- name: ID_ @vpnclientpro3 | 🇫🇷 04
+- name: lD_ vless_socks | 🇫🇷 04
   type: vless
   server: 83.243.86.189
   port: 443
@@ -446,7 +446,7 @@ proxies:
     public-key: jfPQXsfvAIZNCDFvW_W3n3Akt6HJv1GD6XaWSApmPGk
     short-id: 3d6eb45b18abfd6a
   client-fingerprint: chrome
-- name: ID_ @vpnclientpro3 | 🇫🇷 05
+- name: lD_ vless_socks | 🇫🇷 05
   type: vless
   server: 163.245.42.56
   port: 443
@@ -459,7 +459,7 @@ proxies:
     public-key: SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc
     short-id: ''
   client-fingerprint: chrome
-- name: ID_ @vpnclientpro3 | 🇸🇪 01
+- name: lD_ vless_socks | 🇸🇪 01
   type: vless
   server: 138.124.250.114
   port: 443
@@ -472,7 +472,7 @@ proxies:
     public-key: mv_C6anmb0xLo3au9iO2ScAXg6VUM2e-44mRk76yhhs
     short-id: e632bdae512b4ccc
   client-fingerprint: firefox
-- name: ID_ @vpnclientpro3 | 🇳🇱 03
+- name: lD_ vless_socks | 🇳🇱 03
   type: vless
   server: 54.192.137.208
   port: 443
@@ -485,7 +485,7 @@ proxies:
     path: /
     headers:
       Host: ''
-- name: ID_ @vpnclientpro3 | 🇹🇷 06
+- name: lD_ vless_socks | 🇹🇷 06
   type: vless
   server: nx.shadowcrow.ir
   port: 2093
@@ -497,7 +497,7 @@ proxies:
     public-key: MReUy6En4SVITy59vCH7hi5YpnEptMVSCZrheBzeyCY
     short-id: cfc194e774eea858
   client-fingerprint: chrome
-- name: ID_ @vpnclientpro3 | 🇬🇧 02
+- name: lD_ vless_socks | 🇬🇧 02
   type: vless
   server: 104.164.82.74
   port: 443
@@ -519,7 +519,7 @@ proxies:
   network: tcp
   tls: true
   servername: xmfhlpy.com
-- name: ID_ @vpnclientpro3 | 🇩🇪 07
+- name: lD_ vless_socks | 🇩🇪 07
   type: vless
   server: leviko-de6323.shopingggg.ir
   port: 443
@@ -541,7 +541,7 @@ proxies:
   network: tcp
   tls: true
   servername: xmfhlpy.com
-- name: ID_ @vpnclientpro3 | 🇩🇪 08
+- name: lD_ vless_socks | 🇩🇪 08
   type: vless
   server: 132.243.225.139
   port: 8443
@@ -550,7 +550,7 @@ proxies:
   tls: true
   servername: newmama.baklajann.ru
   client-fingerprint: chrome
-- name: ID_ @vpnclientpro3 04
+- name: lD_ vless_socks 04
   type: vless
   server: 31.76.104.171
   port: 2053
@@ -563,7 +563,7 @@ proxies:
     public-key: qlEfCPyaZAb_DqUZbd9Rv1jjxeaVKxqWGJkXJ_Gw2WA
     short-id: 82c22bbb2ceda071
   client-fingerprint: firefox
-- name: ID_ @vpnclientpro3 | 🇫🇮 02
+- name: lD_ vless_socks | 🇫🇮 02
   type: vless
   server: fi-154-0sk8.exibit-star.site
   port: 443
@@ -586,7 +586,7 @@ proxies:
   network: tcp
   tls: true
   servername: xmfhlpy.com
-- name: ID_ @vpnclientpro3 05
+- name: lD_ vless_socks 05
   type: vless
   server: sos.zompen.ir
   port: 2087
@@ -595,7 +595,7 @@ proxies:
   tls: true
   servername: sos.zompen.ir
   client-fingerprint: chrome
-- name: ID_ @vpnclientpro3 | 🇵🇱 03
+- name: lD_ vless_socks | 🇵🇱 03
   type: vless
   server: 144.31.171.20
   port: 443
@@ -603,7 +603,7 @@ proxies:
   network: grpc
   tls: true
   servername: pl2.omgcloud.ru
-- name: ID_ @vpnclientpro3 | 🇺🇸 01
+- name: lD_ vless_socks | 🇺🇸 01
   type: vless
   server: 185.230.230.16
   port: 52014
@@ -616,7 +616,7 @@ proxies:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: d4b7e8c1a9f2b3e5
   client-fingerprint: chrome
-- name: ID_ @vpnclientpro3 | 🇨🇦 01
+- name: lD_ vless_socks | 🇨🇦 01
   type: vless
   server: 178.93.212.52
   port: 52014
@@ -629,7 +629,7 @@ proxies:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: d4b7e8c1a9f2b3e5
   client-fingerprint: random
-- name: ID_ @vpnclientpro3 | 🇳🇱 04
+- name: lD_ vless_socks | 🇳🇱 04
   type: vless
   server: 103.245.231.166
   port: 443
@@ -638,7 +638,7 @@ proxies:
   tls: true
   servername: mama1455.baklajann.ru
   client-fingerprint: chrome
-- name: ID_ @vpnclientpro3 | 🇪🇪 01
+- name: lD_ vless_socks | 🇪🇪 01
   type: vless
   server: 132.243.65.72
   port: 443
@@ -650,7 +650,7 @@ proxies:
     public-key: UZKrOusu0M0i3gnqDanh2yXXkTibNEjj41Hsvah2XlI
     short-id: ''
   client-fingerprint: firefox
-- name: ID_ @vpnclientpro3 | 🇨🇦 02
+- name: lD_ vless_socks | 🇨🇦 02
   type: vless
   server: 178.93.212.124
   port: 52014
@@ -663,7 +663,7 @@ proxies:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: d4b7e8c1a9f2b3e5
   client-fingerprint: random
-- name: ID_ @vpnclientpro3 | 🇳🇱 05
+- name: lD_ vless_socks | 🇳🇱 05
   type: vless
   server: fr-free.fastestrelay.com
   port: 443
@@ -676,7 +676,7 @@ proxies:
     path: /700gvl-us-free
     headers:
       Host: ''
-- name: ID_ @vpnclientpro3 | 🇩🇪 09
+- name: lD_ vless_socks | 🇩🇪 09
   type: vless
   server: 169.40.37.218
   port: 25330
@@ -689,7 +689,7 @@ proxies:
     public-key: -F6NAsel9IcUOersJdLwRnQ8C-nQaae9lsFofHkfOE8
     short-id: d5ecb7f638c7d229
   client-fingerprint: firefox
-- name: ID_ @vpnclientpro3 | 🇺🇸 02
+- name: lD_ vless_socks | 🇺🇸 02
   type: vless
   server: 40.27.216.34
   port: 52014
@@ -702,7 +702,7 @@ proxies:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: d4b7e8c1a9f2b3e5
   client-fingerprint: firefox
-- name: ID_ @vpnclientpro3 | 🇺🇸 03
+- name: lD_ vless_socks | 🇺🇸 03
   type: vless
   server: 142.214.215.218
   port: 8443
@@ -715,7 +715,7 @@ proxies:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: d4b7e8c1a9f2b3e5
   client-fingerprint: random
-- name: ID_ @vpnclientpro3 06
+- name: lD_ vless_socks 06
   type: vless
   server: 31.76.104.179
   port: 2053
@@ -728,7 +728,7 @@ proxies:
     public-key: qlEfCPyaZAb_DqUZbd9Rv1jjxeaVKxqWGJkXJ_Gw2WA
     short-id: 82c22bbb2ceda071
   client-fingerprint: firefox
-- name: ID_ @vpnclientpro3 | 🇺🇸 04
+- name: lD_ vless_socks | 🇺🇸 04
   type: vless
   server: 173.249.207.201
   port: 443
@@ -741,7 +741,7 @@ proxies:
     public-key: 0W0qZu1-eOksQDK3kM8pcea-UzJNR4hRBY0XkPLNy2E
     short-id: d1c51c91c8878dc1
   client-fingerprint: chrome
-- name: ID_ @vpnclientpro3 | 🇩🇪 10
+- name: lD_ vless_socks | 🇩🇪 10
   type: vless
   server: 91.238.123.35
   port: 443
@@ -753,7 +753,7 @@ proxies:
     public-key: U7ImjCYEBT1tWOuNwz06qezlLVXsXDkcwVUKfIwV6BM
     short-id: 3c32e1d148f1b29c
   client-fingerprint: chrome
-- name: ID_ @vpnclientpro3 | 🇵🇱 04
+- name: lD_ vless_socks | 🇵🇱 04
   type: vless
   server: 144.31.171.1
   port: 443
@@ -761,7 +761,7 @@ proxies:
   network: grpc
   tls: true
   servername: pl2.omgcloud.ru
-- name: ID_ @vpnclientpro3 | 🇺🇸 05
+- name: lD_ vless_socks | 🇺🇸 05
   type: vless
   server: 176.126.194.34
   port: 52014
@@ -774,7 +774,7 @@ proxies:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: d4b7e8c1a9f2b3e5
   client-fingerprint: firefox
-- name: ID_ @vpnclientpro3 | 🇫🇷 06
+- name: lD_ vless_socks | 🇫🇷 06
   type: vless
   server: 46.105.222.153
   port: 8443
@@ -786,7 +786,7 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: d4b7e8c1a9f2b3e5
-- name: ID_ @vpnclientpro3 | 🇺🇸 06
+- name: lD_ vless_socks | 🇺🇸 06
   type: vless
   server: 207.210.125.25
   port: 52014
@@ -799,7 +799,7 @@ proxies:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: d4b7e8c1a9f2b3e5
   client-fingerprint: random
-- name: ID_ @vpnclientpro3 | 🇺🇸 07
+- name: lD_ vless_socks | 🇺🇸 07
   type: vless
   server: 162.35.101.177
   port: 443
@@ -811,7 +811,7 @@ proxies:
     public-key: UoS8qZ74hP_ECcncCz55lzvlcVss3R7VA0WYZE0YQCY
     short-id: ba2a3dce62b99092
   client-fingerprint: random
-- name: ID_ @vpnclientpro3 | 🇧🇷 01
+- name: lD_ vless_socks | 🇧🇷 01
   type: vless
   server: 151.245.115.7
   port: 52014
@@ -824,7 +824,7 @@ proxies:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: d4b7e8c1a9f2b3e5
   client-fingerprint: chrome
-- name: ID_ @vpnclientpro3 | 🇮🇳 01
+- name: lD_ vless_socks | 🇮🇳 01
   type: vless
   server: 155.117.141.7
   port: 52014
@@ -837,7 +837,7 @@ proxies:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: d4b7e8c1a9f2b3e5
   client-fingerprint: random
-- name: ID_ @vpnclientpro3 | 🇺🇸 08
+- name: lD_ vless_socks | 🇺🇸 08
   type: vless
   server: 162.35.101.177
   port: 443
@@ -849,7 +849,7 @@ proxies:
     public-key: cO3wYHISTeorXcM8ffaDCDdqZ-olBQL-GyZqb-W7rTk
     short-id: bd8f712209a9c283
   client-fingerprint: chrome
-- name: ID_ @vpnclientpro3 | 🇩🇪 11
+- name: lD_ vless_socks | 🇩🇪 11
   type: vless
   server: 171.22.18.65
   port: 443
@@ -857,7 +857,7 @@ proxies:
   network: xhttp
   tls: true
   servername: public.external.exit51.eclipsecore.is
-- name: ID_ @vpnclientpro3 07
+- name: lD_ vless_socks 07
   type: vless
   server: 185.69.54.109
   port: 443
@@ -879,7 +879,7 @@ proxies:
   network: tcp
   tls: true
   servername: xmfhlpy.com
-- name: ID_ @vpnclientpro3 | 🇷🇺 08
+- name: lD_ vless_socks | 🇷🇺 08
   type: vless
   server: 45.15.179.54
   port: 443
@@ -891,7 +891,7 @@ proxies:
     public-key: I-cI3okOx4SiWx96IJOm9T0EZV-MX_7NwZ4DeKS1WDo
     short-id: 0b7a02ad3ef5b4e3
   client-fingerprint: firefox
-- name: ID_ @vpnclientpro3 | 🇭🇰 01
+- name: lD_ vless_socks | 🇭🇰 01
   type: vless
   server: 156.226.168.118
   port: 56045
@@ -909,7 +909,7 @@ proxies:
   network: tcp
   tls: true
   servername: xmfhlpy.com
-- name: ID_ @vpnclientpro3 08
+- name: lD_ vless_socks 08
   type: vless
   server: star-tunn4.nuzqav.ir
   port: 2012
@@ -931,7 +931,7 @@ proxies:
   network: tcp
   tls: true
   servername: xmfhlpy.com
-- name: ID_ @vpnclientpro3 | 🇯🇵 01
+- name: lD_ vless_socks | 🇯🇵 01
   type: vless
   server: 31.76.91.98
   port: 443
@@ -944,7 +944,7 @@ proxies:
     public-key: ejx56dFtS4LK_Th6HSLFFdm7v7zqRpv8KfjrWAw4Sjg
     short-id: bd6f67b6b2152b45
   client-fingerprint: chrome
-- name: ID_ @vpnclientpro3 | 🇩🇪 12
+- name: lD_ vless_socks | 🇩🇪 12
   type: vless
   server: 179.254.115.111
   port: 443
@@ -956,7 +956,7 @@ proxies:
     public-key: LsaTohbE6CqCH9UbYKwIybVXG3E5Wgz_X9czqas2LAI
     short-id: 9acff4d98e2fbcc6
   client-fingerprint: firefox
-- name: ID_ @vpnclientpro3 | 🇨🇭 02
+- name: lD_ vless_socks | 🇨🇭 02
   type: vless
   server: 185.103.164.69
   port: 8443
@@ -968,7 +968,7 @@ proxies:
     public-key: M3x6rOCRV1qFgISa8a5Y6mozNUqya0Spy83yQGfStkY
     short-id: 81628ceb
   client-fingerprint: firefox
-- name: ID_ @vpnclientpro3 | 🇭🇰 02
+- name: lD_ vless_socks | 🇭🇰 02
   type: vless
   server: 103.219.195.65
   port: 443
@@ -981,7 +981,7 @@ proxies:
     path: /tyxyws
     headers:
       Host: jp3.yohototo.top
-- name: ID_ @vpnclientpro3 | 🇯🇵 02
+- name: lD_ vless_socks | 🇯🇵 02
   type: vless
   server: 154.31.114.162
   port: 8443
@@ -994,7 +994,7 @@ proxies:
     path: /tyxyws
     headers:
       Host: jp3.yohototo.top
-- name: ID_ @vpnclientpro3 | 🇯🇵 03
+- name: lD_ vless_socks | 🇯🇵 03
   type: vless
   server: 45.153.245.181
   port: 443
@@ -1007,7 +1007,7 @@ proxies:
     path: /tyxyws
     headers:
       Host: jp3.yohototo.top
-- name: ID_ @vpnclientpro3 | 🇳🇱 06
+- name: lD_ vless_socks | 🇳🇱 06
   type: vless
   server: 195.206.235.74
   port: 443
@@ -1019,7 +1019,7 @@ proxies:
     public-key: jhVdP7NFUaEXGfrmOqJlMCHTvqn3fymbzPfPT6NO4i0
     short-id: f72d4a2c7cbbacb1
   client-fingerprint: firefox
-- name: ID_ @vpnclientpro3 | 🇳🇱 07
+- name: lD_ vless_socks | 🇳🇱 07
   type: vless
   server: 195.206.235.74
   port: 443
@@ -1030,7 +1030,7 @@ proxies:
   reality-opts:
     public-key: kkCGiCQCKnkozJR1KKCRNtmdBECmThCgI9VSv7iDcWI
     short-id: 8956c57cb4c4f8d2
-- name: ID_ @vpnclientpro3 | 🇳🇱 08
+- name: lD_ vless_socks | 🇳🇱 08
   type: vless
   server: 167.17.70.66
   port: 443
@@ -1042,7 +1042,7 @@ proxies:
     path: /700gvl-us-free
     headers:
       Host: ''
-- name: ID_ @vpnclientpro3 | 🇩🇪 13
+- name: lD_ vless_socks | 🇩🇪 13
   type: vless
   server: 45.145.56.45
   port: 443
@@ -1051,7 +1051,7 @@ proxies:
   tls: true
   servername: 45.145.56.78
   client-fingerprint: edge
-- name: ID_ @vpnclientpro3 | 🇫🇮 03
+- name: lD_ vless_socks | 🇫🇮 03
   type: vless
   server: fi-154-0sk8.exibit-star.site
   port: 8444
@@ -1060,7 +1060,7 @@ proxies:
   tls: true
   servername: fi-154-0sk8.exibit-star.site
   client-fingerprint: firefox
-- name: ID_ @vpnclientpro3 | 🇳🇱 09
+- name: lD_ vless_socks | 🇳🇱 09
   type: vless
   server: 164.37.224.245
   port: 443
@@ -1072,7 +1072,7 @@ proxies:
     public-key: kkCGiCQCKnkozJR1KKCRNtmdBECmThCgI9VSv7iDcWI
     short-id: 8956c57cb4c4f8d2
   client-fingerprint: firefox
-- name: ID_ @vpnclientpro3 09
+- name: lD_ vless_socks 09
   type: vless
   server: 212.24.109.127
   port: 443
@@ -1094,7 +1094,7 @@ proxies:
   network: tcp
   tls: true
   servername: xmfhlpy.com
-- name: ID_ @vpnclientpro3 | 🇩🇪 14
+- name: lD_ vless_socks | 🇩🇪 14
   type: vless
   server: 191.217.215.228
   port: 2096
@@ -1107,7 +1107,7 @@ proxies:
     path: /cdn/v3/live
     headers:
       Host: ''
-- name: ID_ @vpnclientpro3 | 🇨🇦 03
+- name: lD_ vless_socks | 🇨🇦 03
   type: vless
   server: 178.93.212.124
   port: 52014
@@ -1130,7 +1130,7 @@ proxies:
   network: tcp
   tls: true
   servername: xmfhlpy.com
-- name: ID_ @vpnclientpro3 | 🇫🇮 04
+- name: lD_ vless_socks | 🇫🇮 04
   type: vless
   server: 46.62.152.237
   port: 8009
@@ -1138,7 +1138,7 @@ proxies:
   network: tcp
   tls: true
   servername: hy.cksurge.ir
-- name: ID_ @vpnclientpro3 | 🇦🇹 01
+- name: lD_ vless_socks | 🇦🇹 01
   type: vless
   server: 45.88.183.55
   port: 443
@@ -1150,7 +1150,7 @@ proxies:
     public-key: I-cI3okOx4SiWx96IJOm9T0EZV-MX_7NwZ4DeKS1WDo
     short-id: 0b7a02ad3ef5b4e3
   client-fingerprint: chrome
-- name: ID_ @vpnclientpro3 | 🇫🇷 07
+- name: lD_ vless_socks | 🇫🇷 07
   type: vless
   server: edge.bookmai.com
   port: 443
@@ -1163,7 +1163,7 @@ proxies:
     public-key: SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc
     short-id: ''
   client-fingerprint: chrome
-- name: ID_ @vpnclientpro3 | 🇷🇺 09
+- name: lD_ vless_socks | 🇷🇺 09
   type: vless
   server: 45.8.146.172
   port: 443
@@ -1176,7 +1176,7 @@ proxies:
     public-key: RPpZBgbYec03gpZKXBxGFfUnyufczcEsMwi_OFXCiDg
     short-id: f78bf48629ccc913
   client-fingerprint: chrome
-- name: ID_ @vpnclientpro3 | 🇫🇷 08
+- name: lD_ vless_socks | 🇫🇷 08
   type: vless
   server: 51.255.37.164
   port: 443
@@ -1189,7 +1189,7 @@ proxies:
     public-key: SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc
     short-id: ''
   client-fingerprint: chrome
-- name: ID_ @vpnclientpro3 | 🇸🇪 02
+- name: lD_ vless_socks | 🇸🇪 02
   type: vless
   server: 177.202.72.55
   port: 4443
@@ -1211,7 +1211,7 @@ proxies:
   network: tcp
   tls: true
   servername: xmfhlpy.com
-- name: ID_ @vpnclientpro3 | 🇨🇭 03
+- name: lD_ vless_socks | 🇨🇭 03
   type: vless
   server: 143.246.202.102
   port: 8010
@@ -1220,7 +1220,7 @@ proxies:
   tls: true
   servername: ch2.skskks.top
   client-fingerprint: chrome
-- name: ID_ @vpnclientpro3 | 🇨🇭 04
+- name: lD_ vless_socks | 🇨🇭 04
   type: vless
   server: 185.103.164.69
   port: 8010
@@ -1239,7 +1239,7 @@ proxies:
   network: tcp
   tls: true
   servername: xmfhlpy.com
-- name: ID_ @vpnclientpro3 | 🇯🇵 04
+- name: lD_ vless_socks | 🇯🇵 04
   type: vless
   server: 45.153.245.217
   port: 443
@@ -1252,7 +1252,7 @@ proxies:
     path: /tyxyws
     headers:
       Host: jp3.yohototo.top
-- name: ID_ @vpnclientpro3 | 🇫🇮 05
+- name: lD_ vless_socks | 🇫🇮 05
   type: vless
   server: 467753211adhhd26433.panlora.ir
   port: 62787
@@ -1264,7 +1264,7 @@ proxies:
     public-key: dKoJ2cOmgusPts_tMmsTtgOQM8-0ApiPsq0yw9HS0jA
     short-id: 76af4acc7c070f71
   client-fingerprint: firefox
-- name: ID_ @vpnclientpro3 | 🇩🇪 15
+- name: lD_ vless_socks | 🇩🇪 15
   type: vless
   server: 179.254.166.3
   port: 443
@@ -1273,7 +1273,7 @@ proxies:
   tls: true
   servername: graphregion.cleanfoodshop.org
   client-fingerprint: firefox
-- name: ID_ @vpnclientpro3 | 🇳🇱 10
+- name: lD_ vless_socks | 🇳🇱 10
   type: vless
   server: 195.206.235.110
   port: 443
@@ -1305,7 +1305,7 @@ proxies:
   network: tcp
   tls: true
   servername: xmfhlpy.com
-- name: ID_ @vpnclientpro3 | 🇳🇱 11
+- name: lD_ vless_socks | 🇳🇱 11
   type: vless
   server: www.coursera.org
   port: 443
@@ -1318,7 +1318,7 @@ proxies:
     path: /ws-cf
     headers:
       Host: d13nis2ifyk18x.cloudfront.net
-- name: ID_ @vpnclientpro3 | 🇩🇪 16
+- name: lD_ vless_socks | 🇩🇪 16
   type: vless
   server: 179.254.166.6
   port: 443
@@ -1331,7 +1331,7 @@ proxies:
     path: /media/ws/
     headers:
       Host: ''
-- name: ID_ @vpnclientpro3 | 🇩🇪 17
+- name: lD_ vless_socks | 🇩🇪 17
   type: vless
   server: 191.217.215.228
   port: 2096
@@ -1344,7 +1344,7 @@ proxies:
     path: /cdn/v3/live?ed#Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET
     headers:
       Host: ''
-- name: ID_ @vpnclientpro3 | 🇫🇮 06
+- name: lD_ vless_socks | 🇫🇮 06
   type: vless
   server: 196.196.208.15
   port: 443
@@ -1357,7 +1357,7 @@ proxies:
     public-key: pRGxN6c1wER3m2BhOVxEO0JCJSOcXzJra5M4JUq2Vgs
     short-id: e4df9a46ae4246b7
   client-fingerprint: firefox
-- name: ID_ @vpnclientpro3 | 🇩🇪 18
+- name: lD_ vless_socks | 🇩🇪 18
   type: vless
   server: 179.254.166.8
   port: 443
@@ -1370,243 +1370,243 @@ proxy-groups:
   type: select
   proxies:
   - DIRECT
-  - ID_ @vpnclientpro3 | 🇹🇷 01
-  - ID_ @vpnclientpro3 | 🇨🇭 01
-  - ID_ @vpnclientpro3 | 🇳🇱 01
-  - ID_ @vpnclientpro3 | 🇹🇷 02
-  - ID_ @vpnclientpro3 | 🇫🇮 01
-  - ID_ @vpnclientpro3 | 🇫🇷 01
-  - ID_ @vpnclientpro3 | 🇩🇪 01
-  - ID_ @vpnclientpro3 | 🇹🇷 03
-  - ID_ @vpnclientpro3 | 🇩🇪 02
+  - lD_ vless_socks | 🇹🇷 01
+  - lD_ vless_socks | 🇨🇭 01
+  - lD_ vless_socks | 🇳🇱 01
+  - lD_ vless_socks | 🇹🇷 02
+  - lD_ vless_socks | 🇫🇮 01
+  - lD_ vless_socks | 🇫🇷 01
+  - lD_ vless_socks | 🇩🇪 01
+  - lD_ vless_socks | 🇹🇷 03
+  - lD_ vless_socks | 🇩🇪 02
   - 'Channel id: @ShadowProxy66 🇳🇱 01'
-  - ID_ @vpnclientpro3 | 🇨🇿 01
-  - ID_ @vpnclientpro3 | 🇷🇺 01
-  - ID_ @vpnclientpro3 | 🇷🇺 02
-  - ID_ @vpnclientpro3 | 🇹🇷 04
-  - ID_ @vpnclientpro3 | 🇩🇪 03
-  - ID_ @vpnclientpro3 | 🇷🇺 03
-  - ID_ @vpnclientpro3 | 🇷🇺 04
-  - ID_ @vpnclientpro3 | 🇹🇷 05
-  - ID_ @vpnclientpro3 01
-  - ID_ @vpnclientpro3 02
+  - lD_ vless_socks | 🇨🇿 01
+  - lD_ vless_socks | 🇷🇺 01
+  - lD_ vless_socks | 🇷🇺 02
+  - lD_ vless_socks | 🇹🇷 04
+  - lD_ vless_socks | 🇩🇪 03
+  - lD_ vless_socks | 🇷🇺 03
+  - lD_ vless_socks | 🇷🇺 04
+  - lD_ vless_socks | 🇹🇷 05
+  - lD_ vless_socks 01
+  - lD_ vless_socks 02
   - 'Channel id: @ShadowProxy66 🇳🇱 02'
-  - ID_ @vpnclientpro3 | 🇳🇱 02
-  - ID_ @vpnclientpro3 | 🇵🇱 01
-  - ID_ @vpnclientpro3 | 🇷🇺 05
+  - lD_ vless_socks | 🇳🇱 02
+  - lD_ vless_socks | 🇵🇱 01
+  - lD_ vless_socks | 🇷🇺 05
   - 'Channel id: @ShadowProxy66 🇹🇲 01'
   - 'Channel id: @ShadowProxy66 🇬🇧 01'
-  - ID_ @vpnclientpro3 | 🇩🇪 04
-  - ID_ @vpnclientpro3 | 🇷🇺 06
-  - ID_ @vpnclientpro3 | 🇩🇪 05
-  - ID_ @vpnclientpro3 03
-  - ID_ @vpnclientpro3 | 🇬🇧 01
-  - ID_ @vpnclientpro3 | 🇵🇱 02
-  - ID_ @vpnclientpro3 | 🇫🇷 02
-  - ID_ @vpnclientpro3 | 🇫🇷 03
-  - ID_ @vpnclientpro3 | 🇷🇺 07
-  - ID_ @vpnclientpro3 | 🇩🇪 06
-  - ID_ @vpnclientpro3 | 🇫🇷 04
-  - ID_ @vpnclientpro3 | 🇫🇷 05
-  - ID_ @vpnclientpro3 | 🇸🇪 01
-  - ID_ @vpnclientpro3 | 🇳🇱 03
-  - ID_ @vpnclientpro3 | 🇹🇷 06
-  - ID_ @vpnclientpro3 | 🇬🇧 02
+  - lD_ vless_socks | 🇩🇪 04
+  - lD_ vless_socks | 🇷🇺 06
+  - lD_ vless_socks | 🇩🇪 05
+  - lD_ vless_socks 03
+  - lD_ vless_socks | 🇬🇧 01
+  - lD_ vless_socks | 🇵🇱 02
+  - lD_ vless_socks | 🇫🇷 02
+  - lD_ vless_socks | 🇫🇷 03
+  - lD_ vless_socks | 🇷🇺 07
+  - lD_ vless_socks | 🇩🇪 06
+  - lD_ vless_socks | 🇫🇷 04
+  - lD_ vless_socks | 🇫🇷 05
+  - lD_ vless_socks | 🇸🇪 01
+  - lD_ vless_socks | 🇳🇱 03
+  - lD_ vless_socks | 🇹🇷 06
+  - lD_ vless_socks | 🇬🇧 02
   - 'Channel id: @ShadowProxy66 🇳🇱 03'
-  - ID_ @vpnclientpro3 | 🇩🇪 07
+  - lD_ vless_socks | 🇩🇪 07
   - 'Channel id: @ShadowProxy66 🇨🇦 01'
-  - ID_ @vpnclientpro3 | 🇩🇪 08
-  - ID_ @vpnclientpro3 04
-  - ID_ @vpnclientpro3 | 🇫🇮 02
+  - lD_ vless_socks | 🇩🇪 08
+  - lD_ vless_socks 04
+  - lD_ vless_socks | 🇫🇮 02
   - 'Channel id: @ShadowProxy66 🇳🇱 04'
-  - ID_ @vpnclientpro3 05
-  - ID_ @vpnclientpro3 | 🇵🇱 03
-  - ID_ @vpnclientpro3 | 🇺🇸 01
-  - ID_ @vpnclientpro3 | 🇨🇦 01
-  - ID_ @vpnclientpro3 | 🇳🇱 04
-  - ID_ @vpnclientpro3 | 🇪🇪 01
-  - ID_ @vpnclientpro3 | 🇨🇦 02
-  - ID_ @vpnclientpro3 | 🇳🇱 05
-  - ID_ @vpnclientpro3 | 🇩🇪 09
-  - ID_ @vpnclientpro3 | 🇺🇸 02
-  - ID_ @vpnclientpro3 | 🇺🇸 03
-  - ID_ @vpnclientpro3 06
-  - ID_ @vpnclientpro3 | 🇺🇸 04
-  - ID_ @vpnclientpro3 | 🇩🇪 10
-  - ID_ @vpnclientpro3 | 🇵🇱 04
-  - ID_ @vpnclientpro3 | 🇺🇸 05
-  - ID_ @vpnclientpro3 | 🇫🇷 06
-  - ID_ @vpnclientpro3 | 🇺🇸 06
-  - ID_ @vpnclientpro3 | 🇺🇸 07
-  - ID_ @vpnclientpro3 | 🇧🇷 01
-  - ID_ @vpnclientpro3 | 🇮🇳 01
-  - ID_ @vpnclientpro3 | 🇺🇸 08
-  - ID_ @vpnclientpro3 | 🇩🇪 11
-  - ID_ @vpnclientpro3 07
+  - lD_ vless_socks 05
+  - lD_ vless_socks | 🇵🇱 03
+  - lD_ vless_socks | 🇺🇸 01
+  - lD_ vless_socks | 🇨🇦 01
+  - lD_ vless_socks | 🇳🇱 04
+  - lD_ vless_socks | 🇪🇪 01
+  - lD_ vless_socks | 🇨🇦 02
+  - lD_ vless_socks | 🇳🇱 05
+  - lD_ vless_socks | 🇩🇪 09
+  - lD_ vless_socks | 🇺🇸 02
+  - lD_ vless_socks | 🇺🇸 03
+  - lD_ vless_socks 06
+  - lD_ vless_socks | 🇺🇸 04
+  - lD_ vless_socks | 🇩🇪 10
+  - lD_ vless_socks | 🇵🇱 04
+  - lD_ vless_socks | 🇺🇸 05
+  - lD_ vless_socks | 🇫🇷 06
+  - lD_ vless_socks | 🇺🇸 06
+  - lD_ vless_socks | 🇺🇸 07
+  - lD_ vless_socks | 🇧🇷 01
+  - lD_ vless_socks | 🇮🇳 01
+  - lD_ vless_socks | 🇺🇸 08
+  - lD_ vless_socks | 🇩🇪 11
+  - lD_ vless_socks 07
   - 'Channel id: @ShadowProxy66 🇯🇵 01'
-  - ID_ @vpnclientpro3 | 🇷🇺 08
-  - ID_ @vpnclientpro3 | 🇭🇰 01
+  - lD_ vless_socks | 🇷🇺 08
+  - lD_ vless_socks | 🇭🇰 01
   - 'Channel id: @ShadowProxy66 🇹🇼 01'
-  - ID_ @vpnclientpro3 08
+  - lD_ vless_socks 08
   - 'Channel id: @ShadowProxy66 🇳🇱 05'
-  - ID_ @vpnclientpro3 | 🇯🇵 01
-  - ID_ @vpnclientpro3 | 🇩🇪 12
-  - ID_ @vpnclientpro3 | 🇨🇭 02
-  - ID_ @vpnclientpro3 | 🇭🇰 02
-  - ID_ @vpnclientpro3 | 🇯🇵 02
-  - ID_ @vpnclientpro3 | 🇯🇵 03
-  - ID_ @vpnclientpro3 | 🇳🇱 06
-  - ID_ @vpnclientpro3 | 🇳🇱 07
-  - ID_ @vpnclientpro3 | 🇳🇱 08
-  - ID_ @vpnclientpro3 | 🇩🇪 13
-  - ID_ @vpnclientpro3 | 🇫🇮 03
-  - ID_ @vpnclientpro3 | 🇳🇱 09
-  - ID_ @vpnclientpro3 09
+  - lD_ vless_socks | 🇯🇵 01
+  - lD_ vless_socks | 🇩🇪 12
+  - lD_ vless_socks | 🇨🇭 02
+  - lD_ vless_socks | 🇭🇰 02
+  - lD_ vless_socks | 🇯🇵 02
+  - lD_ vless_socks | 🇯🇵 03
+  - lD_ vless_socks | 🇳🇱 06
+  - lD_ vless_socks | 🇳🇱 07
+  - lD_ vless_socks | 🇳🇱 08
+  - lD_ vless_socks | 🇩🇪 13
+  - lD_ vless_socks | 🇫🇮 03
+  - lD_ vless_socks | 🇳🇱 09
+  - lD_ vless_socks 09
   - 'Channel id: @ShadowProxy66 🇩🇪 01'
-  - ID_ @vpnclientpro3 | 🇩🇪 14
-  - ID_ @vpnclientpro3 | 🇨🇦 03
+  - lD_ vless_socks | 🇩🇪 14
+  - lD_ vless_socks | 🇨🇦 03
   - 'Channel id: @ShadowProxy66 🇨🇦 02'
-  - ID_ @vpnclientpro3 | 🇫🇮 04
-  - ID_ @vpnclientpro3 | 🇦🇹 01
-  - ID_ @vpnclientpro3 | 🇫🇷 07
-  - ID_ @vpnclientpro3 | 🇷🇺 09
-  - ID_ @vpnclientpro3 | 🇫🇷 08
-  - ID_ @vpnclientpro3 | 🇸🇪 02
+  - lD_ vless_socks | 🇫🇮 04
+  - lD_ vless_socks | 🇦🇹 01
+  - lD_ vless_socks | 🇫🇷 07
+  - lD_ vless_socks | 🇷🇺 09
+  - lD_ vless_socks | 🇫🇷 08
+  - lD_ vless_socks | 🇸🇪 02
   - 'Channel id: @ShadowProxy66 🇨🇦 03'
-  - ID_ @vpnclientpro3 | 🇨🇭 03
-  - ID_ @vpnclientpro3 | 🇨🇭 04
+  - lD_ vless_socks | 🇨🇭 03
+  - lD_ vless_socks | 🇨🇭 04
   - 'Channel id: @ShadowProxy66 🇹🇲 02'
-  - ID_ @vpnclientpro3 | 🇯🇵 04
-  - ID_ @vpnclientpro3 | 🇫🇮 05
-  - ID_ @vpnclientpro3 | 🇩🇪 15
-  - ID_ @vpnclientpro3 | 🇳🇱 10
+  - lD_ vless_socks | 🇯🇵 04
+  - lD_ vless_socks | 🇫🇮 05
+  - lD_ vless_socks | 🇩🇪 15
+  - lD_ vless_socks | 🇳🇱 10
   - 'Channel id: @ShadowProxy66 🇹🇲 03'
   - 'Channel id: @ShadowProxy66 🇬🇧 02'
-  - ID_ @vpnclientpro3 | 🇳🇱 11
-  - ID_ @vpnclientpro3 | 🇩🇪 16
-  - ID_ @vpnclientpro3 | 🇩🇪 17
-  - ID_ @vpnclientpro3 | 🇫🇮 06
-  - ID_ @vpnclientpro3 | 🇩🇪 18
+  - lD_ vless_socks | 🇳🇱 11
+  - lD_ vless_socks | 🇩🇪 16
+  - lD_ vless_socks | 🇩🇪 17
+  - lD_ vless_socks | 🇫🇮 06
+  - lD_ vless_socks | 🇩🇪 18
 - name: AUTO
   type: url-test
   proxies:
-  - ID_ @vpnclientpro3 | 🇹🇷 01
-  - ID_ @vpnclientpro3 | 🇨🇭 01
-  - ID_ @vpnclientpro3 | 🇳🇱 01
-  - ID_ @vpnclientpro3 | 🇹🇷 02
-  - ID_ @vpnclientpro3 | 🇫🇮 01
-  - ID_ @vpnclientpro3 | 🇫🇷 01
-  - ID_ @vpnclientpro3 | 🇩🇪 01
-  - ID_ @vpnclientpro3 | 🇹🇷 03
-  - ID_ @vpnclientpro3 | 🇩🇪 02
+  - lD_ vless_socks | 🇹🇷 01
+  - lD_ vless_socks | 🇨🇭 01
+  - lD_ vless_socks | 🇳🇱 01
+  - lD_ vless_socks | 🇹🇷 02
+  - lD_ vless_socks | 🇫🇮 01
+  - lD_ vless_socks | 🇫🇷 01
+  - lD_ vless_socks | 🇩🇪 01
+  - lD_ vless_socks | 🇹🇷 03
+  - lD_ vless_socks | 🇩🇪 02
   - 'Channel id: @ShadowProxy66 🇳🇱 01'
-  - ID_ @vpnclientpro3 | 🇨🇿 01
-  - ID_ @vpnclientpro3 | 🇷🇺 01
-  - ID_ @vpnclientpro3 | 🇷🇺 02
-  - ID_ @vpnclientpro3 | 🇹🇷 04
-  - ID_ @vpnclientpro3 | 🇩🇪 03
-  - ID_ @vpnclientpro3 | 🇷🇺 03
-  - ID_ @vpnclientpro3 | 🇷🇺 04
-  - ID_ @vpnclientpro3 | 🇹🇷 05
-  - ID_ @vpnclientpro3 01
-  - ID_ @vpnclientpro3 02
+  - lD_ vless_socks | 🇨🇿 01
+  - lD_ vless_socks | 🇷🇺 01
+  - lD_ vless_socks | 🇷🇺 02
+  - lD_ vless_socks | 🇹🇷 04
+  - lD_ vless_socks | 🇩🇪 03
+  - lD_ vless_socks | 🇷🇺 03
+  - lD_ vless_socks | 🇷🇺 04
+  - lD_ vless_socks | 🇹🇷 05
+  - lD_ vless_socks 01
+  - lD_ vless_socks 02
   - 'Channel id: @ShadowProxy66 🇳🇱 02'
-  - ID_ @vpnclientpro3 | 🇳🇱 02
-  - ID_ @vpnclientpro3 | 🇵🇱 01
-  - ID_ @vpnclientpro3 | 🇷🇺 05
+  - lD_ vless_socks | 🇳🇱 02
+  - lD_ vless_socks | 🇵🇱 01
+  - lD_ vless_socks | 🇷🇺 05
   - 'Channel id: @ShadowProxy66 🇹🇲 01'
   - 'Channel id: @ShadowProxy66 🇬🇧 01'
-  - ID_ @vpnclientpro3 | 🇩🇪 04
-  - ID_ @vpnclientpro3 | 🇷🇺 06
-  - ID_ @vpnclientpro3 | 🇩🇪 05
-  - ID_ @vpnclientpro3 03
-  - ID_ @vpnclientpro3 | 🇬🇧 01
-  - ID_ @vpnclientpro3 | 🇵🇱 02
-  - ID_ @vpnclientpro3 | 🇫🇷 02
-  - ID_ @vpnclientpro3 | 🇫🇷 03
-  - ID_ @vpnclientpro3 | 🇷🇺 07
-  - ID_ @vpnclientpro3 | 🇩🇪 06
-  - ID_ @vpnclientpro3 | 🇫🇷 04
-  - ID_ @vpnclientpro3 | 🇫🇷 05
-  - ID_ @vpnclientpro3 | 🇸🇪 01
-  - ID_ @vpnclientpro3 | 🇳🇱 03
-  - ID_ @vpnclientpro3 | 🇹🇷 06
-  - ID_ @vpnclientpro3 | 🇬🇧 02
+  - lD_ vless_socks | 🇩🇪 04
+  - lD_ vless_socks | 🇷🇺 06
+  - lD_ vless_socks | 🇩🇪 05
+  - lD_ vless_socks 03
+  - lD_ vless_socks | 🇬🇧 01
+  - lD_ vless_socks | 🇵🇱 02
+  - lD_ vless_socks | 🇫🇷 02
+  - lD_ vless_socks | 🇫🇷 03
+  - lD_ vless_socks | 🇷🇺 07
+  - lD_ vless_socks | 🇩🇪 06
+  - lD_ vless_socks | 🇫🇷 04
+  - lD_ vless_socks | 🇫🇷 05
+  - lD_ vless_socks | 🇸🇪 01
+  - lD_ vless_socks | 🇳🇱 03
+  - lD_ vless_socks | 🇹🇷 06
+  - lD_ vless_socks | 🇬🇧 02
   - 'Channel id: @ShadowProxy66 🇳🇱 03'
-  - ID_ @vpnclientpro3 | 🇩🇪 07
+  - lD_ vless_socks | 🇩🇪 07
   - 'Channel id: @ShadowProxy66 🇨🇦 01'
-  - ID_ @vpnclientpro3 | 🇩🇪 08
-  - ID_ @vpnclientpro3 04
-  - ID_ @vpnclientpro3 | 🇫🇮 02
+  - lD_ vless_socks | 🇩🇪 08
+  - lD_ vless_socks 04
+  - lD_ vless_socks | 🇫🇮 02
   - 'Channel id: @ShadowProxy66 🇳🇱 04'
-  - ID_ @vpnclientpro3 05
-  - ID_ @vpnclientpro3 | 🇵🇱 03
-  - ID_ @vpnclientpro3 | 🇺🇸 01
-  - ID_ @vpnclientpro3 | 🇨🇦 01
-  - ID_ @vpnclientpro3 | 🇳🇱 04
-  - ID_ @vpnclientpro3 | 🇪🇪 01
-  - ID_ @vpnclientpro3 | 🇨🇦 02
-  - ID_ @vpnclientpro3 | 🇳🇱 05
-  - ID_ @vpnclientpro3 | 🇩🇪 09
-  - ID_ @vpnclientpro3 | 🇺🇸 02
-  - ID_ @vpnclientpro3 | 🇺🇸 03
-  - ID_ @vpnclientpro3 06
-  - ID_ @vpnclientpro3 | 🇺🇸 04
-  - ID_ @vpnclientpro3 | 🇩🇪 10
-  - ID_ @vpnclientpro3 | 🇵🇱 04
-  - ID_ @vpnclientpro3 | 🇺🇸 05
-  - ID_ @vpnclientpro3 | 🇫🇷 06
-  - ID_ @vpnclientpro3 | 🇺🇸 06
-  - ID_ @vpnclientpro3 | 🇺🇸 07
-  - ID_ @vpnclientpro3 | 🇧🇷 01
-  - ID_ @vpnclientpro3 | 🇮🇳 01
-  - ID_ @vpnclientpro3 | 🇺🇸 08
-  - ID_ @vpnclientpro3 | 🇩🇪 11
-  - ID_ @vpnclientpro3 07
+  - lD_ vless_socks 05
+  - lD_ vless_socks | 🇵🇱 03
+  - lD_ vless_socks | 🇺🇸 01
+  - lD_ vless_socks | 🇨🇦 01
+  - lD_ vless_socks | 🇳🇱 04
+  - lD_ vless_socks | 🇪🇪 01
+  - lD_ vless_socks | 🇨🇦 02
+  - lD_ vless_socks | 🇳🇱 05
+  - lD_ vless_socks | 🇩🇪 09
+  - lD_ vless_socks | 🇺🇸 02
+  - lD_ vless_socks | 🇺🇸 03
+  - lD_ vless_socks 06
+  - lD_ vless_socks | 🇺🇸 04
+  - lD_ vless_socks | 🇩🇪 10
+  - lD_ vless_socks | 🇵🇱 04
+  - lD_ vless_socks | 🇺🇸 05
+  - lD_ vless_socks | 🇫🇷 06
+  - lD_ vless_socks | 🇺🇸 06
+  - lD_ vless_socks | 🇺🇸 07
+  - lD_ vless_socks | 🇧🇷 01
+  - lD_ vless_socks | 🇮🇳 01
+  - lD_ vless_socks | 🇺🇸 08
+  - lD_ vless_socks | 🇩🇪 11
+  - lD_ vless_socks 07
   - 'Channel id: @ShadowProxy66 🇯🇵 01'
-  - ID_ @vpnclientpro3 | 🇷🇺 08
-  - ID_ @vpnclientpro3 | 🇭🇰 01
+  - lD_ vless_socks | 🇷🇺 08
+  - lD_ vless_socks | 🇭🇰 01
   - 'Channel id: @ShadowProxy66 🇹🇼 01'
-  - ID_ @vpnclientpro3 08
+  - lD_ vless_socks 08
   - 'Channel id: @ShadowProxy66 🇳🇱 05'
-  - ID_ @vpnclientpro3 | 🇯🇵 01
-  - ID_ @vpnclientpro3 | 🇩🇪 12
-  - ID_ @vpnclientpro3 | 🇨🇭 02
-  - ID_ @vpnclientpro3 | 🇭🇰 02
-  - ID_ @vpnclientpro3 | 🇯🇵 02
-  - ID_ @vpnclientpro3 | 🇯🇵 03
-  - ID_ @vpnclientpro3 | 🇳🇱 06
-  - ID_ @vpnclientpro3 | 🇳🇱 07
-  - ID_ @vpnclientpro3 | 🇳🇱 08
-  - ID_ @vpnclientpro3 | 🇩🇪 13
-  - ID_ @vpnclientpro3 | 🇫🇮 03
-  - ID_ @vpnclientpro3 | 🇳🇱 09
-  - ID_ @vpnclientpro3 09
+  - lD_ vless_socks | 🇯🇵 01
+  - lD_ vless_socks | 🇩🇪 12
+  - lD_ vless_socks | 🇨🇭 02
+  - lD_ vless_socks | 🇭🇰 02
+  - lD_ vless_socks | 🇯🇵 02
+  - lD_ vless_socks | 🇯🇵 03
+  - lD_ vless_socks | 🇳🇱 06
+  - lD_ vless_socks | 🇳🇱 07
+  - lD_ vless_socks | 🇳🇱 08
+  - lD_ vless_socks | 🇩🇪 13
+  - lD_ vless_socks | 🇫🇮 03
+  - lD_ vless_socks | 🇳🇱 09
+  - lD_ vless_socks 09
   - 'Channel id: @ShadowProxy66 🇩🇪 01'
-  - ID_ @vpnclientpro3 | 🇩🇪 14
-  - ID_ @vpnclientpro3 | 🇨🇦 03
+  - lD_ vless_socks | 🇩🇪 14
+  - lD_ vless_socks | 🇨🇦 03
   - 'Channel id: @ShadowProxy66 🇨🇦 02'
-  - ID_ @vpnclientpro3 | 🇫🇮 04
-  - ID_ @vpnclientpro3 | 🇦🇹 01
-  - ID_ @vpnclientpro3 | 🇫🇷 07
-  - ID_ @vpnclientpro3 | 🇷🇺 09
-  - ID_ @vpnclientpro3 | 🇫🇷 08
-  - ID_ @vpnclientpro3 | 🇸🇪 02
+  - lD_ vless_socks | 🇫🇮 04
+  - lD_ vless_socks | 🇦🇹 01
+  - lD_ vless_socks | 🇫🇷 07
+  - lD_ vless_socks | 🇷🇺 09
+  - lD_ vless_socks | 🇫🇷 08
+  - lD_ vless_socks | 🇸🇪 02
   - 'Channel id: @ShadowProxy66 🇨🇦 03'
-  - ID_ @vpnclientpro3 | 🇨🇭 03
-  - ID_ @vpnclientpro3 | 🇨🇭 04
+  - lD_ vless_socks | 🇨🇭 03
+  - lD_ vless_socks | 🇨🇭 04
   - 'Channel id: @ShadowProxy66 🇹🇲 02'
-  - ID_ @vpnclientpro3 | 🇯🇵 04
-  - ID_ @vpnclientpro3 | 🇫🇮 05
-  - ID_ @vpnclientpro3 | 🇩🇪 15
-  - ID_ @vpnclientpro3 | 🇳🇱 10
+  - lD_ vless_socks | 🇯🇵 04
+  - lD_ vless_socks | 🇫🇮 05
+  - lD_ vless_socks | 🇩🇪 15
+  - lD_ vless_socks | 🇳🇱 10
   - 'Channel id: @ShadowProxy66 🇹🇲 03'
   - 'Channel id: @ShadowProxy66 🇬🇧 02'
-  - ID_ @vpnclientpro3 | 🇳🇱 11
-  - ID_ @vpnclientpro3 | 🇩🇪 16
-  - ID_ @vpnclientpro3 | 🇩🇪 17
-  - ID_ @vpnclientpro3 | 🇫🇮 06
-  - ID_ @vpnclientpro3 | 🇩🇪 18
+  - lD_ vless_socks | 🇳🇱 11
+  - lD_ vless_socks | 🇩🇪 16
+  - lD_ vless_socks | 🇩🇪 17
+  - lD_ vless_socks | 🇫🇮 06
+  - lD_ vless_socks | 🇩🇪 18
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 100
