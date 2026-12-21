@@ -1,7 +1,9 @@
+    unique = {}
+    for p in proxies:
+        key = json.dumps(p, sort_keys=True)
+        unique[key] = p
 
-
-
-proxies = list(unique.values())
+    proxies = list(unique.values())
 
     # محدودیت نهایی 800 سرور
     MAX_PROXIES = 800
