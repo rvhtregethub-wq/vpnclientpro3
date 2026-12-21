@@ -1,3 +1,4 @@
+
 name: VPNCLIENTPRO3 Auto Update
 
 on:
@@ -8,6 +9,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: vpnclientpro3-auto-update
+  cancel-in-progress: false
+
 jobs:
   update:
     runs-on: ubuntu-latest
@@ -15,6 +20,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Setup Python
         uses: actions/setup-python@v5
@@ -33,10 +40,15 @@ jobs:
         run: |
           python build_clash.py
 
+      - name: Sync latest repository
+        run: |
+          git fetch origin main
+          git rebase origin/main
+
       - name: Commit updates
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add .
+          git add clash-source.txt clash-remote.txt clash.yaml
           git diff --cached --quiet || git commit -m "Auto update VPN subscriptions"
-          git push
+          git push origin HEAD:main
