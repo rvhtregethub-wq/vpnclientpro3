@@ -164,9 +164,11 @@ def make_config(proxy, socks_port):
     }
 
 
+
 def test_one(line):
     port = next_port()
     process = None
+    config_path = Path(f"/tmp/xray-{port}.json")
 
     try:
         proxy = convert(line)
@@ -181,22 +183,10 @@ def test_one(line):
 
         config["inbounds"][0]["tag"] = "inbound"
 
-        process = subprocess.Popen(
-            [XRAY, "run", "-c", "/dev/stdin"],
-            stdin=subprocess.PIPE,
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL
-        )
-
-        # اجرای Xray با فایل موقت اختصاصی
-        config_path = Path(f"/tmp/xray-{port}.json")
         config_path.write_text(
             json.dumps(config),
             encoding="utf-8"
         )
-
-        process.terminate()
-        process.wait(timeout=2)
 
         process = subprocess.Popen(
             [XRAY, "run", "-c", str(config_path)],
@@ -204,9 +194,25 @@ def test_one(line):
             stderr=subprocess.DEVNULL
         )
 
-        time.sleep(0.7)
+        # بررسی آماده شدن SOCKS
+        ready = False
 
-        if process.poll() is not None:
+        for _ in range(20):
+            if process.poll() is not None:
+                return None
+
+            try:
+                import socket
+                with socket.create_connection(
+                    ("127.0.0.1", port),
+                    timeout=0.3
+                ):
+                    ready = True
+                    break
+            except OSError:
+                time.sleep(0.25)
+
+        if not ready:
             return None
 
         result = subprocess.run(
@@ -225,8 +231,9 @@ def test_one(line):
             timeout=10
         )
 
-        if result.returncode == 0 and result.stdout.strip() in (
-            "200", "204"
+        if (
+            result.returncode == 0
+            and result.stdout.strip() in ("200", "204")
         ):
             return line
 
@@ -238,90 +245,11 @@ def test_one(line):
     finally:
         if process and process.poll() is None:
             process.terminate()
+
             try:
-                process.wait(timeout=2)
+                process.wait(timeout=3)
             except subprocess.TimeoutExpired:
                 process.kill()
+                process.wait()
 
-        try:
-            Path(f"/tmp/xray-{port}.json").unlink(
-                missing_ok=True
-            )
-        except Exception:
-            pass
-
-
-def main():
-    if not SOURCE.exists():
-        raise SystemExit("clash-source.txt not found")
-
-    lines = list(dict.fromkeys(
-        line.strip()
-        for line in SOURCE.read_text(
-            encoding="utf-8-sig"
-        ).splitlines()
-        if line.strip()
-    ))
-
-    random.Random(2026).shuffle(lines)
-
-    candidates = lines[:MAX_TEST]
-
-    print("Total available:", len(lines))
-    print("Selected for testing:", len(candidates))
-
-    healthy = []
-
-    with ThreadPoolExecutor(
-        max_workers=MAX_WORKERS
-    ) as executor:
-
-        futures = [
-            executor.submit(test_one, line)
-            for line in candidates
-        ]
-
-        for index, future in enumerate(
-            as_completed(futures), 1
-        ):
-            result = future.result()
-
-            if result:
-                healthy.append(result)
-
-            if index % 100 == 0:
-                print(
-                    f"Tested: {index}/{len(candidates)} | "
-                    f"Healthy: {len(healthy)}"
-                )
-
-    healthy = list(dict.fromkeys(healthy))
-    healthy = healthy[:MAX_GOOD]
-
-    if not healthy:
-        raise SystemExit(
-            "ERROR: No working configurations found"
-        )
-
-    TESTED.write_text(
-        "\n".join(healthy) + "\n",
-        encoding="utf-8"
-    )
-
-    # فقط سرورهای تست‌شده به مرحله ساخت ساب می‌روند
-    SOURCE.write_text(
-        "\n".join(healthy) + "\n",
-        encoding="utf-8"
-    )
-
-    print("--------------------------------")
-    print("VPNCLIENTPRO3 TEST RESULT")
-    print("Candidates:", len(candidates))
-    print("Healthy:", len(healthy))
-    print("Maximum output:", MAX_GOOD)
-    print("Output:", TESTED)
-    print("--------------------------------")
-
-
-if __name__ == "__main__":
-    main()
+        config_path.unlink(missing_ok=True)
