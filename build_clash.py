@@ -1,3 +1,12 @@
+def main():
+    if not SOURCE.exists():
+        raise SystemExit("clash-source.txt not found")
+
+    proxies = []
+    errors = 0
+
+    # بقیه کدهای خواندن کانفیگ‌ها و حذف تکراری‌ها
+
     unique = {}
     for p in proxies:
         key = json.dumps(p, sort_keys=True)
@@ -5,7 +14,6 @@
 
     proxies = list(unique.values())
 
-    # محدودیت نهایی 800 سرور
     MAX_PROXIES = 800
     proxies = proxies[:MAX_PROXIES]
 
