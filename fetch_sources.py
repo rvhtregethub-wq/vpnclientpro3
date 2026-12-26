@@ -1,15 +1,21 @@
 import base64
+import json
 import re
 import urllib.request
 from pathlib import Path
-from urllib.parse import urlsplit, urlunsplit, unquote, quote
+from urllib.parse import (
+    urlsplit,
+    urlunsplit,
+    unquote,
+    quote
+)
 
+# تنها منبع فعال
 URLS = [
     "https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/v2ray/super-sub.txt",
 ]
 
 SOURCE = Path("clash-source.txt")
-MANUAL = Path("clash-manual.txt")
 REMOTE = Path("clash-remote.txt")
 
 CHANNEL = "@vpnclientpro3"
@@ -71,7 +77,12 @@ COUNTRIES = {
 }
 
 COUNTRY_NAMES = {
-    name.lower(): flag
+    name.lower(): (flag, name)
+    for flag, name in COUNTRIES.values()
+}
+
+FLAG_COUNTRIES = {
+    flag: name
     for flag, name in COUNTRIES.values()
 }
 
@@ -110,7 +121,10 @@ def decode_base64(text):
             validate=False
         )
 
-        decoded = raw.decode("utf-8", errors="ignore")
+        decoded = raw.decode(
+            "utf-8",
+            errors="ignore"
+        )
 
         if decoded and decoded != text:
             return decoded
@@ -152,55 +166,79 @@ def collect_links(text, depth=0):
 
 
 def detect_country(name):
-    decoded = unquote(name)
-
-    # تشخیص کد کشور
-    for code, (flag, country) in COUNTRIES.items():
-        pattern = rf"(?<![A-Z]){code}(?![A-Z])"
-
-        if re.search(pattern, decoded, re.IGNORECASE):
-            return flag, country
+    name = unquote(name)
 
     # تشخیص نام کامل کشور
-    match = COUNTRY_PATTERN.search(decoded)
+    match = COUNTRY_PATTERN.search(name)
 
     if match:
-        country_name = match.group(1).lower()
-        return COUNTRY_NAMES[country_name], match.group(1).title()
+        return COUNTRY_NAMES[
+            match.group(1).lower()
+        ]
 
-    # حفظ پرچم موجود
+    # تشخیص کد کشور
+    for code, result in COUNTRIES.items():
+        pattern = rf"(?<![A-Z]){code}(?![A-Z])"
+
+        if re.search(pattern, name, re.IGNORECASE):
+            return result
+
+    # تشخیص پرچم موجود
     flag_match = re.search(
         r"[\U0001F1E6-\U0001F1FF]{2}",
-        decoded
+        name
     )
 
     if flag_match:
-        return flag_match.group(0), ""
+        flag = flag_match.group(0)
+
+        return (
+            flag,
+            FLAG_COUNTRIES.get(flag, "")
+        )
 
     return "", ""
 
 
+def get_old_name(link):
+    if link.lower().startswith("vmess://"):
+        payload = link[8:]
+
+        decoded = base64.b64decode(
+            payload + "=" * (-len(payload) % 4),
+            altchars=b"-_"
+        ).decode("utf-8")
+
+        config = json.loads(decoded)
+
+        return config.get("ps", "")
+
+    return unquote(urlsplit(link).fragment)
+
+
 def rename_config(link):
     try:
+        old_name = get_old_name(link)
+        flag, country = detect_country(old_name)
+
+        if flag and country:
+            new_name = f"{flag} {country} | {CHANNEL}"
+        elif flag:
+            new_name = f"{flag} | {CHANNEL}"
+        else:
+            new_name = CHANNEL
+
+        # VMess
         if link.lower().startswith("vmess://"):
             payload = link[8:]
+
             decoded = base64.b64decode(
                 payload + "=" * (-len(payload) % 4),
                 altchars=b"-_"
             ).decode("utf-8")
 
-            import json
             config = json.loads(decoded)
-
-            old_name = config.get("ps", "")
-            flag, country = detect_country(old_name)
-
-            if flag and country:
-                config["ps"] = f"{flag} {country} | {CHANNEL}"
-            elif flag:
-                config["ps"] = f"{flag} | {CHANNEL}"
-            else:
-                config["ps"] = CHANNEL
+            config["ps"] = new_name
 
             encoded = base64.b64encode(
                 json.dumps(
@@ -212,17 +250,8 @@ def rename_config(link):
 
             return "vmess://" + encoded
 
+        # VLESS / Trojan / Shadowsocks
         parts = urlsplit(link)
-
-        old_name = unquote(parts.fragment)
-        flag, country = detect_country(old_name)
-
-        if flag and country:
-            new_name = f"{flag} {country} | {CHANNEL}"
-        elif flag:
-            new_name = f"{flag} | {CHANNEL}"
-        else:
-            new_name = CHANNEL
 
         return urlunsplit((
             parts.scheme,
@@ -232,20 +261,75 @@ def rename_config(link):
             quote(new_name, safe="")
         ))
 
-    except Exception:
-        return link
+    except Exception as error:
+        print(f"Rename error: {error}")
+        raise
 
 
-# حفظ کانفیگ‌های دستی قبلی
-if not MANUAL.exists() and SOURCE.exists():
-    MANUAL.write_text(
-        SOURCE.read_text(encoding="utf-8-sig"),
-        encoding="utf-8"
-    )
+def make_unique_names(configs):
+    result = []
+    used = set()
+    counters = {}
 
-    print("Manual backup created.")
+    for link in sorted(configs):
+        name = get_old_name(link)
+
+        if name not in used:
+            used.add(name)
+            result.append(link)
+            continue
+
+        counters[name] = counters.get(name, 1) + 1
+
+        new_name = re.sub(
+            r" \| @vpnclientpro3$",
+            f" {counters[name]} | @vpnclientpro3",
+            name
+        )
+
+        if new_name == name:
+            new_name = f"{name} {counters[name]}"
+
+        if link.lower().startswith("vmess://"):
+            payload = link[8:]
+
+            config = json.loads(
+                base64.b64decode(
+                    payload + "=" * (-len(payload) % 4),
+                    altchars=b"-_"
+                ).decode("utf-8")
+            )
+
+            config["ps"] = new_name
+
+            encoded = base64.b64encode(
+                json.dumps(
+                    config,
+                    ensure_ascii=False,
+                    separators=(",", ":")
+                ).encode("utf-8")
+            ).decode("ascii")
+
+            link = "vmess://" + encoded
+
+        else:
+            parts = urlsplit(link)
+
+            link = urlunsplit((
+                parts.scheme,
+                parts.netloc,
+                parts.path,
+                parts.query,
+                quote(new_name, safe="")
+            ))
+
+        used.add(new_name)
+        result.append(link)
+
+    return result
 
 
+# دریافت منبع جدید
 collected = set()
 
 for index, url in enumerate(URLS, start=1):
@@ -265,9 +349,13 @@ for index, url in enumerate(URLS, start=1):
 
             data = response.read(
                 5 * 1024 * 1024
-            ).decode("utf-8", errors="ignore")
+            ).decode(
+                "utf-8",
+                errors="ignore"
+            )
 
         links = collect_links(data)
+
         collected.update(links)
 
         print(
@@ -279,54 +367,38 @@ for index, url in enumerate(URLS, start=1):
         print(f"ERROR | {url} | {error}")
 
 
+# جلوگیری از پاک شدن خروجی در صورت خطای منبع
 if not collected:
     raise SystemExit(
-        "ERROR: No public configurations downloaded"
+        "ERROR: No public configurations downloaded. "
+        "Old output files were preserved."
     )
 
 
-# تغییر نام کانفیگ‌های عمومی
-renamed_remote = {
-    rename_config(link)
-    for link in collected
-}
+# تغییر نام تمام کانفیگ‌های جدید
+renamed = set()
+
+for link in collected:
+    renamed.add(rename_config(link))
+
+
+# یکتا کردن نام‌ها
+final_configs = make_unique_names(renamed)
+
+if not final_configs:
+    raise SystemExit("ERROR: Final config list is empty")
+
+
+# بازنویسی کامل فایل‌ها
+output = "\n".join(sorted(final_configs)) + "\n"
 
 REMOTE.write_text(
-    "\n".join(sorted(renamed_remote)) + "\n",
+    output,
     encoding="utf-8"
 )
 
-
-# خواندن کانفیگ‌های دستی
-manual_configs = set()
-
-if MANUAL.exists():
-    manual_text = MANUAL.read_text(
-        encoding="utf-8-sig",
-        errors="ignore"
-    )
-
-    manual_configs = extract_links(manual_text)
-
-
-# تغییر نام کانفیگ‌های دستی نیز
-renamed_manual = {
-    rename_config(link)
-    for link in manual_configs
-}
-
-
-# ترکیب و حذف تکراری‌ها
-combined = renamed_remote | renamed_manual
-
-if not combined:
-    raise SystemExit(
-        "ERROR: Combined config list is empty"
-    )
-
-
 SOURCE.write_text(
-    "\n".join(sorted(combined)) + "\n",
+    output,
     encoding="utf-8"
 )
 
@@ -334,9 +406,10 @@ SOURCE.write_text(
 print("--------------------------------")
 print("VPNCLIENTPRO3 SOURCE UPDATE")
 print("Sources:", len(URLS))
-print("Public configs:", len(collected))
-print("Manual configs:", len(manual_configs))
-print("Total unique configs:", len(combined))
+print("Downloaded configs:", len(collected))
+print("Renamed configs:", len(final_configs))
+print("Manual configs: 0")
+print("Old manual configs: excluded")
 print("Brand:", CHANNEL)
 print("Output:", SOURCE)
 print("--------------------------------")
