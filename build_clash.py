@@ -9,7 +9,7 @@ from urllib.parse import urlparse, parse_qs, unquote
 SOURCE = Path("clash-source.txt")
 OUTPUT = Path("clash.yaml")
 
-MAX_PROXIES = 800
+MAX_PROXIES = 2000
 
 
 def decode_base64(text):
