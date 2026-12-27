@@ -5,6 +5,7 @@ on:
   push:
     paths:
       - 'clash-source.txt'
+      - 'clash-remote.txt'
       - 'fetch_sources.py'
       - 'build_clash.py'
       - '.github/workflows/build-clash.yml'
@@ -29,32 +30,24 @@ jobs:
       - name: Install dependencies
         run: pip install pyyaml
 
-      - name: Fetch and rename configs
+      - name: Fetch latest configs
         run: python fetch_sources.py
 
-      - name: Check fetched files
+      - name: Check source files
         run: |
-          echo "Checking extracted configs..."
-          test -s clash-source.txt || (echo "ERROR: clash-source.txt is empty" && exit 1)
-          test -s clash-remote.txt || (echo "ERROR: clash-remote.txt is empty" && exit 1)
-          echo "Source file size:"
-          wc -l clash-source.txt
-          echo "Remote file size:"
-          wc -l clash-remote.txt
+          test -s clash-source.txt
+          test -s clash-remote.txt
 
-      - name: Convert configs
+      - name: Build Clash subscription
         run: python build_clash.py
 
-      - name: Check Clash output
-        run: |
-          test -s clash.yaml || (echo "ERROR: clash.yaml is empty" && exit 1)
-          echo "Clash output:"
-          wc -l clash.yaml
+      - name: Verify output
+        run: test -s clash.yaml
 
-      - name: Save Clash subscription
+      - name: Save updated files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add clash.yaml
-          git diff --cached --quiet || git commit -m "Update Clash subscription"
+          git add clash.yaml clash-source.txt clash-remote.txt
+          git diff --cached --quiet || git commit -m "Update VPN subscription"
           git push
