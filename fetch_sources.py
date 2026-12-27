@@ -1,13 +1,16 @@
+
 import base64
 import json
 import re
 import urllib.request
+
 from pathlib import Path
 from urllib.parse import (
     urlsplit,
     urlunsplit,
     unquote,
-    quote
+    quote,
+    parse_qs
 )
 
 # تنها منبع فعال
@@ -19,22 +22,35 @@ SOURCE = Path("clash-source.txt")
 REMOTE = Path("clash-remote.txt")
 
 CHANNEL = "@vpnclientpro3"
+MAX_CONFIGS = 2000
+MAX_DOWNLOAD = 15 * 1024 * 1024
 
-PROTOCOLS = ("vless://", "vmess://", "trojan://", "ss://")
+SCHEMES = (
+    "vless",
+    "vmess",
+    "trojan",
+    "ss",
+    "hysteria2",
+    "hy2",
+    "tuic",
+    "anytls",
+)
 
 PATTERN = re.compile(
-    r"(?:vless|vmess|trojan|ss)://[^\s\"'<>]+",
+    r"(?:"
+    + "|".join(SCHEMES)
+    + r")://[^\s\"'<>]+",
     re.IGNORECASE
 )
 
 COUNTRIES = {
     "DE": ("🇩🇪", "Germany"),
     "FI": ("🇫🇮", "Finland"),
-    "US": ("🇺🇸", "USA"),
+    "US": ("🇺🇸", "United States"),
     "FR": ("🇫🇷", "France"),
     "NL": ("🇳🇱", "Netherlands"),
-    "GB": ("🇬🇧", "UK"),
-    "UK": ("🇬🇧", "UK"),
+    "GB": ("🇬🇧", "United Kingdom"),
+    "UK": ("🇬🇧", "United Kingdom"),
     "TR": ("🇹🇷", "Turkey"),
     "CA": ("🇨🇦", "Canada"),
     "SE": ("🇸🇪", "Sweden"),
@@ -58,7 +74,7 @@ COUNTRIES = {
     "NO": ("🇳🇴", "Norway"),
     "IE": ("🇮🇪", "Ireland"),
     "AU": ("🇦🇺", "Australia"),
-    "AE": ("🇦🇪", "UAE"),
+    "AE": ("🇦🇪", "United Arab Emirates"),
     "IR": ("🇮🇷", "Iran"),
     "BG": ("🇧🇬", "Bulgaria"),
     "GR": ("🇬🇷", "Greece"),
@@ -74,116 +90,198 @@ COUNTRIES = {
     "MD": ("🇲🇩", "Moldova"),
     "AL": ("🇦🇱", "Albania"),
     "AF": ("🇦🇫", "Afghanistan"),
+    "EE": ("🇪🇪", "Estonia"),
+    "UA": ("🇺🇦", "Ukraine"),
+    "CY": ("🇨🇾", "Cyprus"),
+    "IS": ("🇮🇸", "Iceland"),
+    "LU": ("🇱🇺", "Luxembourg"),
+    "SK": ("🇸🇰", "Slovakia"),
+    "SI": ("🇸🇮", "Slovenia"),
+    "HR": ("🇭🇷", "Croatia"),
+    "RS": ("🇷🇸", "Serbia"),
+    "BA": ("🇧🇦", "Bosnia and Herzegovina"),
+    "MK": ("🇲🇰", "North Macedonia"),
+    "ME": ("🇲🇪", "Montenegro"),
+    "GE": ("🇬🇪", "Georgia"),
+    "AM": ("🇦🇲", "Armenia"),
+    "AZ": ("🇦🇿", "Azerbaijan"),
+    "KZ": ("🇰🇿", "Kazakhstan"),
+    "UZ": ("🇺🇿", "Uzbekistan"),
+    "PK": ("🇵🇰", "Pakistan"),
+    "BD": ("🇧🇩", "Bangladesh"),
+    "NP": ("🇳🇵", "Nepal"),
+    "LK": ("🇱🇰", "Sri Lanka"),
+    "PH": ("🇵🇭", "Philippines"),
+    "KH": ("🇰🇭", "Cambodia"),
+    "LA": ("🇱🇦", "Laos"),
+    "MM": ("🇲🇲", "Myanmar"),
+    "SA": ("🇸🇦", "Saudi Arabia"),
+    "QA": ("🇶🇦", "Qatar"),
+    "BH": ("🇧🇭", "Bahrain"),
+    "KW": ("🇰🇼", "Kuwait"),
+    "OM": ("🇴🇲", "Oman"),
+    "EG": ("🇪🇬", "Egypt"),
+    "ZA": ("🇿🇦", "South Africa"),
+    "NG": ("🇳🇬", "Nigeria"),
+    "KE": ("🇰🇪", "Kenya"),
+    "MA": ("🇲🇦", "Morocco"),
+    "TN": ("🇹🇳", "Tunisia"),
+    "PE": ("🇵🇪", "Peru"),
+    "CO": ("🇨🇴", "Colombia"),
+    "VE": ("🇻🇪", "Venezuela"),
+    "UY": ("🇺🇾", "Uruguay"),
+    "EC": ("🇪🇨", "Ecuador"),
+    "CR": ("🇨🇷", "Costa Rica"),
+    "PA": ("🇵🇦", "Panama"),
+    "NZ": ("🇳🇿", "New Zealand"),
 }
 
-COUNTRY_NAMES = {
-    name.lower(): (flag, name)
-    for flag, name in COUNTRIES.values()
+ALIASES = {
+    "usa": "US",
+    "united states": "US",
+    "america": "US",
+    "uk": "GB",
+    "britain": "GB",
+    "england": "GB",
+    "uae": "AE",
+    "south korea": "KR",
+    "korea": "KR",
+    "the netherlands": "NL",
+    "czech republic": "CZ",
+    "viet nam": "VN",
+    "uae": "AE",
 }
 
-FLAG_COUNTRIES = {
-    flag: name
-    for flag, name in COUNTRIES.values()
-}
+COUNTRY_NAMES = {}
 
-COUNTRY_PATTERN = re.compile(
-    r"\b(" + "|".join(
-        sorted(COUNTRY_NAMES.keys(), key=len, reverse=True)
-    ) + r")\b",
+for code, (flag, name) in COUNTRIES.items():
+    COUNTRY_NAMES[name.lower()] = (flag, name)
+    COUNTRY_NAMES[code.lower()] = (flag, name)
+
+for alias, code in ALIASES.items():
+    COUNTRY_NAMES[alias] = COUNTRIES[code]
+
+NAME_PATTERN = re.compile(
+    r"(?<![a-z])("
+    + "|".join(
+        re.escape(x)
+        for x in sorted(COUNTRY_NAMES, key=len, reverse=True)
+    )
+    + r")(?![a-z])",
     re.IGNORECASE
 )
 
 
-def extract_links(text):
-    links = set()
-
-    for match in PATTERN.findall(text):
-        link = match.strip().rstrip("),;]}>'\"")
-
-        if link.lower().startswith(PROTOCOLS):
-            links.add(link)
-
-    return links
-
-
 def decode_base64(text):
-    value = re.sub(r"\s+", "", text)
+    value = re.sub(r"\s+", "", text.strip())
 
-    if len(value) < 16:
+    if not value:
         return None
 
     value += "=" * (-len(value) % 4)
 
-    try:
-        raw = base64.b64decode(
-            value,
-            altchars=b"-_",
-            validate=False
-        )
+    for altchars in (b"-_", None):
+        try:
+            raw = base64.b64decode(
+                value,
+                altchars=altchars,
+                validate=False
+            )
 
-        decoded = raw.decode(
-            "utf-8",
-            errors="ignore"
-        )
+            decoded = raw.decode(
+                "utf-8",
+                errors="strict"
+            )
 
-        if decoded and decoded != text:
-            return decoded
+            if decoded:
+                return decoded
 
-    except Exception:
-        pass
+        except Exception:
+            pass
 
     return None
 
 
+def encode_vmess(config):
+    raw = json.dumps(
+        config,
+        ensure_ascii=False,
+        separators=(",", ":")
+    ).encode("utf-8")
+
+    return "vmess://" + base64.b64encode(raw).decode("ascii")
+
+
+def extract_links(text):
+    result = set()
+
+    for match in PATTERN.findall(text):
+        link = match.strip().rstrip(
+            "),;]}>'\""
+        )
+
+        if link:
+            result.add(link)
+
+    return result
+
+
 def collect_links(text, depth=0):
-    if depth > 4 or not text:
+    if not text or depth > 5:
         return set()
 
     found = extract_links(text)
 
-    if not found:
-        decoded = decode_base64(text.strip())
+    # اگر محتوا لینک مستقیم دارد، همان‌ها کافی هستند.
+    if found:
+        return found
 
-        if decoded:
-            found.update(
-                collect_links(decoded, depth + 1)
-            )
+    decoded = decode_base64(text.strip())
+
+    if decoded and decoded != text:
+        return collect_links(decoded, depth + 1)
+
+    result = set()
 
     for line in text.splitlines():
         line = line.strip()
 
-        if not line or extract_links(line):
+        if not line:
             continue
 
-        decoded = decode_base64(line)
+        direct = extract_links(line)
 
-        if decoded:
-            found.update(
-                collect_links(decoded, depth + 1)
+        if direct:
+            result.update(direct)
+            continue
+
+        decoded_line = decode_base64(line)
+
+        if decoded_line:
+            result.update(
+                collect_links(decoded_line, depth + 1)
             )
 
-    return found
+    return result
+
+
+def get_old_name(link):
+    if link.lower().startswith("vmess://"):
+        decoded = decode_base64(link[8:])
+
+        if not decoded:
+            raise ValueError("Invalid VMess data")
+
+        config = json.loads(decoded)
+        return str(config.get("ps") or "")
+
+    return unquote(urlsplit(link).fragment)
 
 
 def detect_country(name):
-    name = unquote(name)
+    name = unquote(name or "")
 
-    # تشخیص نام کامل کشور
-    match = COUNTRY_PATTERN.search(name)
-
-    if match:
-        return COUNTRY_NAMES[
-            match.group(1).lower()
-        ]
-
-    # تشخیص کد کشور
-    for code, result in COUNTRIES.items():
-        pattern = rf"(?<![A-Z]){code}(?![A-Z])"
-
-        if re.search(pattern, name, re.IGNORECASE):
-            return result
-
-    # تشخیص پرچم موجود
+    # ابتدا پرچم موجود را بررسی می‌کنیم.
     flag_match = re.search(
         r"[\U0001F1E6-\U0001F1FF]{2}",
         name
@@ -192,224 +290,253 @@ def detect_country(name):
     if flag_match:
         flag = flag_match.group(0)
 
-        return (
-            flag,
-            FLAG_COUNTRIES.get(flag, "")
+        for country_flag, country_name in COUNTRIES.values():
+            if country_flag == flag:
+                return country_flag, country_name
+
+    # تشخیص نام کامل کشور یا نام مستعار
+    match = NAME_PATTERN.search(name)
+
+    if match:
+        return COUNTRY_NAMES[
+            match.group(1).lower()
+        ]
+
+    # تشخیص کد کشور با مرز مشخص
+    upper_name = name.upper()
+
+    for code, result in COUNTRIES.items():
+        pattern = (
+            r"(?<![A-Z0-9])"
+            + re.escape(code)
+            + r"(?![A-Z0-9])"
         )
+
+        if re.search(pattern, upper_name):
+            return result
 
     return "", ""
 
 
-def get_old_name(link):
-    if link.lower().startswith("vmess://"):
-        payload = link[8:]
+def get_link_host(link):
+    try:
+        if link.lower().startswith("vmess://"):
+            decoded = decode_base64(link[8:])
 
-        decoded = base64.b64decode(
-            payload + "=" * (-len(payload) % 4),
-            altchars=b"-_"
-        ).decode("utf-8")
+            if decoded:
+                data = json.loads(decoded)
+                return str(data.get("add") or "")
+
+        return urlsplit(link).hostname or ""
+
+    except Exception:
+        return ""
+
+
+def make_new_name(link):
+    old_name = get_old_name(link)
+
+    flag, country = detect_country(old_name)
+
+    # اگر نام قبلی کشور نداشت، شناسه میزبان بررسی شود.
+    if not country:
+        host = get_link_host(link)
+        flag, country = detect_country(host)
+
+    if flag and country:
+        return f"{flag} {country} | {CHANNEL}"
+
+    # پرچم جعلی تولید نمی‌کنیم.
+    return CHANNEL
+
+
+def replace_name(link, new_name):
+    if link.lower().startswith("vmess://"):
+        decoded = decode_base64(link[8:])
+
+        if not decoded:
+            raise ValueError("Invalid VMess data")
 
         config = json.loads(decoded)
+        config["ps"] = new_name
 
-        return config.get("ps", "")
+        return encode_vmess(config)
 
-    return unquote(urlsplit(link).fragment)
+    parts = urlsplit(link)
+
+    return urlunsplit((
+        parts.scheme,
+        parts.netloc,
+        parts.path,
+        parts.query,
+        quote(new_name, safe="")
+    ))
 
 
 def rename_config(link):
-    try:
-        old_name = get_old_name(link)
-        flag, country = detect_country(old_name)
-
-        if flag and country:
-            new_name = f"{flag} {country} | {CHANNEL}"
-        elif flag:
-            new_name = f"{flag} | {CHANNEL}"
-        else:
-            new_name = CHANNEL
-
-        # VMess
-        if link.lower().startswith("vmess://"):
-            payload = link[8:]
-
-            decoded = base64.b64decode(
-                payload + "=" * (-len(payload) % 4),
-                altchars=b"-_"
-            ).decode("utf-8")
-
-            config = json.loads(decoded)
-            config["ps"] = new_name
-
-            encoded = base64.b64encode(
-                json.dumps(
-                    config,
-                    ensure_ascii=False,
-                    separators=(",", ":")
-                ).encode("utf-8")
-            ).decode("ascii")
-
-            return "vmess://" + encoded
-
-        # VLESS / Trojan / Shadowsocks
-        parts = urlsplit(link)
-
-        return urlunsplit((
-            parts.scheme,
-            parts.netloc,
-            parts.path,
-            parts.query,
-            quote(new_name, safe="")
-        ))
-
-    except Exception as error:
-        print(f"Rename error: {error}")
-        raise
+    return replace_name(
+        link,
+        make_new_name(link)
+    )
 
 
-def make_unique_names(configs):
+def unique_configs(configs):
     result = []
-    used = set()
+    used_names = set()
+    seen_links = set()
     counters = {}
 
     for link in sorted(configs):
-        name = get_old_name(link)
+        try:
+            name = get_old_name(link)
 
-        if name not in used:
-            used.add(name)
-            result.append(link)
-            continue
+            if name in used_names:
+                counters[name] = counters.get(name, 1) + 1
+                new_name = f"{name} {counters[name]}"
+            else:
+                new_name = name
 
-        counters[name] = counters.get(name, 1) + 1
+            renamed = replace_name(link, new_name)
 
-        new_name = re.sub(
-            r" \| @vpnclientpro3$",
-            f" {counters[name]} | @vpnclientpro3",
-            name
-        )
+            if renamed in seen_links:
+                continue
 
-        if new_name == name:
-            new_name = f"{name} {counters[name]}"
+            used_names.add(new_name)
+            seen_links.add(renamed)
+            result.append(renamed)
 
-        if link.lower().startswith("vmess://"):
-            payload = link[8:]
-
-            config = json.loads(
-                base64.b64decode(
-                    payload + "=" * (-len(payload) % 4),
-                    altchars=b"-_"
-                ).decode("utf-8")
-            )
-
-            config["ps"] = new_name
-
-            encoded = base64.b64encode(
-                json.dumps(
-                    config,
-                    ensure_ascii=False,
-                    separators=(",", ":")
-                ).encode("utf-8")
-            ).decode("ascii")
-
-            link = "vmess://" + encoded
-
-        else:
-            parts = urlsplit(link)
-
-            link = urlunsplit((
-                parts.scheme,
-                parts.netloc,
-                parts.path,
-                parts.query,
-                quote(new_name, safe="")
-            ))
-
-        used.add(new_name)
-        result.append(link)
+        except Exception as error:
+            print("Unique name error:", error)
 
     return result
 
 
-# دریافت منبع جدید
-collected = set()
+def download_source(url):
+    request = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": "Mozilla/5.0 VPNCLIENTPRO3",
+            "Accept": "text/plain,*/*"
+        }
+    )
 
-for index, url in enumerate(URLS, start=1):
-    try:
-        request = urllib.request.Request(
-            url,
-            headers={
-                "User-Agent": "Mozilla/5.0 VPNCLIENTPRO3",
-                "Accept": "text/plain,*/*"
-            }
-        )
+    with urllib.request.urlopen(
+        request,
+        timeout=60
+    ) as response:
 
-        with urllib.request.urlopen(
-            request,
-            timeout=40
-        ) as response:
+        data = response.read(MAX_DOWNLOAD + 1)
 
-            data = response.read(
-                5 * 1024 * 1024
-            ).decode(
-                "utf-8",
-                errors="ignore"
-            )
+    if len(data) > MAX_DOWNLOAD:
+        raise ValueError("Source exceeds download size limit")
 
-        links = collect_links(data)
-
-        collected.update(links)
-
-        print(
-            f"[{index}/{len(URLS)}] OK | "
-            f"{len(links)} configs"
-        )
-
-    except Exception as error:
-        print(f"ERROR | {url} | {error}")
-
-
-# جلوگیری از پاک شدن خروجی در صورت خطای منبع
-if not collected:
-    raise SystemExit(
-        "ERROR: No public configurations downloaded. "
-        "Old output files were preserved."
+    return data.decode(
+        "utf-8-sig",
+        errors="ignore"
     )
 
 
-# تغییر نام تمام کانفیگ‌های جدید
-renamed = set()
+def main():
+    collected = set()
 
-for link in collected:
-    renamed.add(rename_config(link))
+    for index, url in enumerate(URLS, 1):
+        try:
+            data = download_source(url)
+            links = collect_links(data)
+
+            collected.update(links)
+
+            print(
+                f"[{index}/{len(URLS)}] "
+                f"Downloaded: {len(links)}"
+            )
+
+        except Exception as error:
+            print(
+                f"Source error [{index}]: {error}"
+            )
+
+    if not collected:
+        raise SystemExit(
+            "ERROR: No configurations downloaded. "
+            "Existing files preserved."
+        )
+
+    print("Total downloaded:", len(collected))
+
+    renamed = set()
+    rename_errors = 0
+
+    for link in collected:
+        try:
+            renamed.add(rename_config(link))
+
+        except Exception as error:
+            rename_errors += 1
+            if rename_errors <= 10:
+                print("Rename error:", error)
+
+    if not renamed:
+        raise SystemExit(
+            "ERROR: All configurations failed renaming."
+        )
+
+    final_configs = unique_configs(renamed)
+
+    if not final_configs:
+        raise SystemExit(
+            "ERROR: Final configuration list is empty."
+        )
+
+    # محدودیت نهایی
+    final_configs = final_configs[:MAX_CONFIGS]
+
+    # آمار پروتکل‌ها
+    protocol_counts = {}
+
+    for link in final_configs:
+        protocol = link.split("://", 1)[0].lower()
+
+        protocol_counts[protocol] = (
+            protocol_counts.get(protocol, 0) + 1
+        )
+
+    output = "\n".join(final_configs) + "\n"
+
+    # نوشتن موقت؛ سپس جایگزینی فایل‌ها
+    temp_source = SOURCE.with_suffix(".tmp")
+    temp_remote = REMOTE.with_suffix(".tmp")
+
+    temp_source.write_text(
+        output,
+        encoding="utf-8"
+    )
+
+    temp_remote.write_text(
+        output,
+        encoding="utf-8"
+    )
+
+    temp_source.replace(SOURCE)
+    temp_remote.replace(REMOTE)
+
+    print("--------------------------------")
+    print("VPNCLIENTPRO3 SOURCE UPDATE")
+    print("Sources:", len(URLS))
+    print("Downloaded:", len(collected))
+    print("Renamed:", len(renamed))
+    print("Final:", len(final_configs))
+    print("Rename errors:", rename_errors)
+    print("Manual configs: excluded")
+    print("Brand:", CHANNEL)
+    print("Protocol statistics:")
+
+    for protocol, count in sorted(protocol_counts.items()):
+        print(f"  {protocol}: {count}")
+
+    print("Output:", SOURCE)
+    print("--------------------------------")
 
 
-# یکتا کردن نام‌ها
-final_configs = make_unique_names(renamed)
-
-if not final_configs:
-    raise SystemExit("ERROR: Final config list is empty")
-
-
-# بازنویسی کامل فایل‌ها
-output = "\n".join(sorted(final_configs)) + "\n"
-
-REMOTE.write_text(
-    output,
-    encoding="utf-8"
-)
-
-SOURCE.write_text(
-    output,
-    encoding="utf-8"
-)
-
-
-print("--------------------------------")
-print("VPNCLIENTPRO3 SOURCE UPDATE")
-print("Sources:", len(URLS))
-print("Downloaded configs:", len(collected))
-print("Renamed configs:", len(final_configs))
-print("Manual configs: 0")
-print("Old manual configs: excluded")
-print("Brand:", CHANNEL)
-print("Output:", SOURCE)
-print("--------------------------------")
+if __name__ == "__main__":
+    main()
